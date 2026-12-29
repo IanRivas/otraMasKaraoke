@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { indexSong, search, songText, timeLabel } from '../src/library.ts';
+const tracks = [
+  {code:'001', name:'Ruta 42',title:'Título original', aliases:['En la brújula']},
+  {code:'042', name:'Amaneció', artist:'Maia & Sol', aliases:['R.O.S.A.']},
+  {code:'1000', name:'Mar',aliases:[]}
+].map(s=>indexSong({artist:'',genres:[],language:'',...s}));
+
+test('número exacto primero, sin ocultar títulos numéricos',()=>{
+  for(const query of ['42','042','#042','00042']) assert.equal(search(tracks,query)[0].code,'042');
+  assert.equal(search(tracks,'42')[1].code,'001');
+  assert.equal(search(tracks,'1000')[0].code,'1000');
+  assert.equal(search(tracks,'42 ruta')[0].code,'001');
+});
+test('busca por palabras, tildes, alias y títulos originales sin depender del orden',()=>{
+  for (const q of ['   sol  AMANECIO,   maia', 'rosa', 'Amaneció', 'SOL---maia']) assert.equal(search(tracks,q)[0].code,'042');
+  for(const q of ['BRUJULA', 'orig titulo', 'ruta-42']) assert.equal(search(tracks,q)[0].code,'001');
+  assert.equal(search(tracks,'sin resultados').length,0);
+  assert.deepEqual(tracks[0].genres,['Sin clasificar']);
+  assert.equal(songText(tracks[0]),'#001 · Ruta 42');
+  assert.equal(songText(tracks[1]),'#042 · Amaneció · Maia & Sol');
+  assert.equal(timeLabel(3631),'1:00:31');
+});

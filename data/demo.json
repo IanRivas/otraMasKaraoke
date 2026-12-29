@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-25T12:00:00.000Z",
+  "songs": [
+    {"id":"demo-1","code":"001","art":0,"name":"Luces de la ciudad","artist":"Los de Siempre","genres":["Rock nacional"],"duration":233,"language":"Español","aliases":["luces","ciudad de noche"]},
+    {"id":"demo-2","code":"002","art":1,"name":"Bailar sin vos","artist":"Lola Vega","genres":["Pop"],"duration":198,"language":"Español"},
+    {"id":"demo-3","code":"003","art":2,"name":"Verano infinito","artist":"La Costa Cumbia","genres":["Cumbia"],"duration":214,"language":"Español"},
+    {"id":"demo-4","code":"004","art":3,"name":"A contraluz","artist":"Nico del Sur","genres":["Reggaetón"],"duration":189,"language":"Español"},
+    {"id":"demo-5","code":"005","art":4,"name":"Que no pare","artist":"La Banda del Sol","genres":["Cuarteto"],"duration":226,"language":"Español"},
+    {"id":"demo-6","code":"006","art":5,"name":"Rosas de papel","artist":"Clara Montes","genres":["Baladas"],"duration":259,"language":"Español"},
+    {"id":"demo-7","code":"007","art":6,"name":"Electric Night","artist":"The Satellites","genres":["Rock internacional"],"duration":248,"language":"Inglés"},
+    {"id":"demo-8","code":"008","art":7,"name":"Zamba del regreso","artist":"Mateo Acuña","genres":["Folklore"],"duration":212,"language":"Español"},
+    {"id":"demo-9","code":"009","art":8,"name":"Luna sobre el sur","artist":"Mar del Aire","genres":["Rock nacional"],"duration":275,"language":"Español"},
+    {"id":"demo-10","code":"010","art":9,"name":"Modo avión","artist":"Alma Ruiz","genres":["Pop"],"duration":176,"language":"Español"},
+    {"id":"demo-11","code":"011","art":10,"name":"Kilómetro 90","artist":"Los del Andén","genres":["Rock nacional"],"duration":224,"language":"Español"},
+    {"id":"demo-12","code":"012","art":11,"name":"One Last Song","artist":"Ruby Winters","genres":["Baladas"],"duration":241,"language":"Inglés"},
+    {"id":"demo-13","code":"013","art":12,"name":"Hasta que amanezca","artist":"Luz y Santino","genres":["Reggaetón"],"duration":201,"language":"Español"},
+    {"id":"demo-14","code":"014","art":13,"name":"La vuelta del barrio","artist":"Ritmo Porteño","genres":["Cumbia"],"duration":178,"language":"Español"},
+    {"id":"demo-15","code":"015","art":14,"name":"Wild City","artist":"North Arcade","genres":["Rock internacional"],"duration":246,"language":"Inglés"},
+    {"id":"demo-16","code":"016","art":15,"name":"Ruta 23","artist":"Los de Siempre","genres":["Rock nacional"],"duration":258,"language":"Español"},
+    {"id":"demo-17","code":"017","art":16,"name":"Gira la noche","artist":"Banda Centella","genres":["Cuarteto"],"duration":185,"language":"Español"},
+    {"id":"demo-18","code":"018","art":17,"name":"Aires del monte","artist":"Camila Salvatierra","genres":["Folklore"],"duration":217,"language":"Español"},
+    {"id":"demo-19","code":"019","art":18,"name":"Fuego en la piel","artist":"Doble Salida","genres":["Rock nacional"],"duration":224,"language":"Español"},
+    {"id":"demo-20","code":"042","art":19,"name":"Olas de diciembre","artist":"Lola Vega","genres":["Pop"],"duration":195,"language":"Español","aliases":["verano azul"]}
+  ]
+}

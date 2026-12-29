@@ -1,0 +1,8 @@
+/catalogo.json
+  Cache-Control: public, max-age=0, must-revalidate
+  Netlify-CDN-Cache-Control: no-store
+
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(), camera=()
+  X-Content-Type-Options: nosniff

@@ -1,0 +1,35 @@
+{
+  "name": "otra-mas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^24.15.0 || ^26.0.0" },
+  "scripts": {
+    "start": "node tools/prepare.mjs && ng serve --host localhost",
+    "demo": "node tools/prepare.mjs --demo && ng serve --host localhost",
+    "catalogo": "node tools/import.mjs",
+    "etiquetas": "node tools/editor.mjs",
+    "build": "node tools/prepare.mjs && ng build && node tools/verify.mjs",
+    "actualizar": "npm run catalogo && npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/outfit": "^5.2.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.0.0",
+    "@angular/cli": "^22.0.0",
+    "@angular/compiler-cli": "^22.0.0",
+    "playwright-core": "^1.56.0",
+    "typescript": "~6.0.0"
+  }
+}

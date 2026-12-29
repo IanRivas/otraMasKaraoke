@@ -1,0 +1,148 @@
+# Otra Más
+
+Karaoke en español rioplatense para una PC conectada a la tele y un catálogo para compartir por WhatsApp. El sitio es estático. Cada navegador maneja sus propios favoritos, filtros y reproducción. Podés apagar la PC y el catálogo publicado sigue disponible. Los videos y sus miniaturas necesitan internet.
+
+| Para quién | Enlace de ejemplo después de publicar |
+| --- | --- |
+| Amigos | `https://tu-sitio.netlify.app/#/catalogo` |
+| PC conectada a la TV | `https://tu-sitio.netlify.app/#/tv` |
+
+Reemplazá `tu-sitio` por el nombre de tu sitio. Las dos vistas son públicas. Si alguien abre TV en su celular, solo controla ese celular.
+
+## 1. Probar en Windows PowerShell
+
+Instalá [Node.js](https://nodejs.org/) 24.15 o posterior de la serie 24, con npm. Se probó con 24.22.3. Abrí PowerShell en esta carpeta.
+
+```powershell
+Set-Location C:\Develop\Karaoke
+node --version
+npm.cmd --version
+npm.cmd ci
+npm.cmd run demo
+```
+
+Si NVM indica que no hay versión activa, ejecutá `nvm list` y activá una versión instalada compatible con `nvm use 24.22.3`. En esta PC también podés usar la instalación ya existente solo para la ventana actual, antes de los comandos de npm.
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Author Software\nvm\installs\v24.22.3;$env:Path"
+```
+
+Abrí el [catálogo local](http://localhost:4200/#/catalogo) o [modo TV local](http://localhost:4200/#/tv). Usá Ctrl+C para detener la vista previa. Los enlaces locales solo sirven en tu PC.
+
+Para las pruebas de reproducción usá `localhost`. En esta PC algunos videos devolvieron el error 150 al abrir la app desde `127.0.0.1` y cargaron desde `localhost`. Los favoritos se guardan por separado para cada dirección.
+
+La demo usa 20 canciones ficticias de `data/demo.json` y [portadas originales](data/arte.md). Buscá `042` para encontrar **Olas de diciembre**. No hay videos en la demo. `npm.cmd run demo` la abre incluso si ya tenés una importación, sin modificar la biblioteca. `npm.cmd start` y `npm.cmd run build` usan la biblioteca cuando existe y la demo en una instalación sin biblioteca. Cerrá la vista previa antes de cambiar de modo o compilar.
+
+## 2. Usar tu playlist de YouTube
+
+1. En [Google Cloud](https://console.cloud.google.com/apis/library/youtube.googleapis.com) elegí o creá un proyecto. Habilitá **YouTube Data API v3** y en [Credenciales](https://console.cloud.google.com/apis/credentials) creá una clave de API. Restringila a esa API. Si configurás restricciones de aplicación, tené en cuenta que las consultas salen de Node en tu PC.
+2. Creá el archivo local una sola vez y abrilo con el Bloc de notas.
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+notepad.exe .env
+```
+
+3. Pegá la clave después de `YOUTUBE_API_KEY=` y guardá. Podés completar `YOUTUBE_PLAYLIST_URL=` o dejarla vacía. También se aceptan variables de entorno con esos nombres, que tienen prioridad. Mantené `.env` fuera de `public`, del control de versiones y de Netlify. No pongas la clave en el código, en las etiquetas ni en una URL.
+4. Importá y abrí la vista previa.
+
+```powershell
+npm.cmd run catalogo
+npm.cmd start
+```
+
+La primera vez que falte la URL, la terminal pide el enlace. Acepta una playlist de YouTube, un enlace de video con `list` o el ID de la playlist. Se guarda solo el ID en `data/playlist.txt`. Para cambiarlo, editá `YOUTUBE_PLAYLIST_URL` o ese archivo.
+
+**Usá una lista pública o no listada.** Si es privada, cambiá la visibilidad en YouTube antes de importar. Una lista no listada queda expuesta a quienes tengan acceso al catálogo. El sitio muestra enlaces individuales a los videos.
+
+El importador local consulta [playlistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list) con páginas de 50 y [videos.list](https://developers.google.com/youtube/v3/docs/videos/list) en lotes de hasta 50. Envía la clave en una cabecera. Informa duplicados, IDs omitidos y videos que solo se pueden abrir en YouTube. Dos videos con el mismo título y distinto ID conservan códigos separados.
+
+**Conservá `data/library.json` en tu PC.** Sus campos `codes` y `songs` guardan la numeración histórica y la última importación válida. El importador valida el resultado completo y los reemplaza juntos. Una falla de red, una lista vacía o un archivo inválido interrumpen el proceso. Los códigos de videos retirados quedan reservados. Si cambiás de PC, trasladá el archivo y las etiquetas de forma privada. Perder esa asignación puede cambiar los números.
+
+## 3. Cargar artistas, idiomas, géneros y alias
+
+Para clasificar varias canciones juntas, ejecutá lo siguiente.
+
+```powershell
+npm.cmd run etiquetas
+```
+
+Abrí [el editor local](http://127.0.0.1:4310). Filtrá por texto o género, tildá canciones o elegí **Seleccionar visibles**. La selección se mantiene al filtrar. Revisá el total, escribí uno o varios géneros separados por comas y elegí agregar, reemplazar o quitar. Hacé clic en **Aplicar**. Al terminar, usá **Descargar etiquetas.json** y reemplazá **`C:\Develop\Karaoke\data\etiquetas.json`** por la descarga. Detené el editor con Ctrl+C. Volvé a iniciar la vista previa o compilá. El editor se ejecuta únicamente en la PC y los cambios se guardan al reemplazar el archivo.
+
+También podés editar ese JSON en UTF-8. Usá el `videoId` que muestra el editor o la propiedad `id` en `data/library.json`. Este ejemplo tiene un ID ilustrativo.
+
+```json
+{
+  "Ejemplo1234": {
+    "name": "Nombre para mostrar",
+    "artist": "Artista",
+    "language": "Español",
+    "genres": ["Pop", "Baladas"],
+    "aliases": ["Otro nombre", "Abreviatura"]
+  }
+}
+```
+
+Los campos son opcionales. El título y canal originales siguen disponibles como fuente de YouTube. Los temas sin nombre personalizado usan el título original y los que no tienen género muestran **Sin clasificar**. El canal no se toma como artista. Las etiquetas sobreviven a cada importación y se combinan al compilar. **Todo lo que cargues para los temas activos, incluidos los alias, será público.**
+
+## 4. Compilar y publicar a mano en Netlify
+
+Para compilar a partir de la última importación, incluso sin clave, usá lo siguiente.
+
+```powershell
+npm.cmd run build
+```
+
+Para traer cambios de YouTube y compilar en orden usá un solo comando.
+
+```powershell
+npm.cmd run actualizar
+```
+
+Si la importación falla, `actualizar` se detiene antes de la compilación. Volvé a intentarlo después de corregir el problema. Publicá únicamente después de una compilación correcta. El comando de compilación revisa los archivos de salida y busca credenciales. Verificá también el modo y la fecha antes de subirlos.
+
+```powershell
+Get-Content -Raw -Encoding UTF8 .\dist\otra-mas\browser\catalogo.json |
+    ConvertFrom-Json | Select-Object demo, updatedAt
+```
+
+- **Carpeta exacta para subir** — `C:\Develop\Karaoke\dist\otra-mas\browser`. Dentro están `index.html`, `catalogo.json`, `_headers` y los recursos estáticos. Subí solo esa carpeta. No hace falta configurar variables de entorno en Netlify.
+- **Primera publicación** — Arrastrá `browser` a [Netlify Drop](https://app.netlify.com/drop) y guardá el nombre del sitio. Elegí un nombre definitivo antes de compartirlo.
+- **Actualizaciones** — Abrí el mismo proyecto en Netlify, entrá en **Deploys** y arrastrá la nueva carpeta `browser` a la zona de carga manual. Mantené el nombre del sitio y el dominio. [Guía de publicación manual](https://docs.netlify.com/deploy/create-deploys/).
+- **Compartir** — Abrí la dirección publicada y usá **Compartir catálogo**. El botón copia la URL absoluta terminada en `#/catalogo` sin parámetros ni filtros. Si falla el portapapeles, seleccioná el texto que aparece y copialo a mano.
+- **Actualización del catálogo** — Cada cambio en YouTube requiere `npm.cmd run actualizar` y otra publicación en el mismo sitio. Para cambios solo de etiquetas alcanza con compilar y volver a publicar. El archivo [`_headers`](public/_headers) pide revalidar `catalogo.json` al recargar. Quienes ya tienen la página abierta deben recargarla.
+
+### Renovar o eliminar antes de 30 días
+
+Programá una revisión, por ejemplo cada 25 días desde la fecha de importación visible al pie. Antes de que se cumplan 30 días, renová los datos de YouTube con `npm.cmd run actualizar` y publicá la salida nueva. Compilar la misma copia no renueva los datos. Si no podés renovarlos, retirá el sitio o publicá una versión sin esos datos. Eliminá también las copias vencidas de `data/library.json`, `.generated`, `dist`, respaldos y despliegues anteriores que sigan accesibles, incluidos sus enlaces individuales en Netlify. Revisá los IDs de temas retirados y los datos de API que ya no correspondan. Si eliminás el mapa de códigos se pierde la numeración. Consultá las [políticas de datos de YouTube, sección III.E.4](https://developers.google.com/youtube/terms/developer-policies).
+
+## 5. Cantar y probar
+
+En la PC abrí `#/tv`. Escribí `42`, `042` o `#042`, confirmá el nombre y hacé clic en la miniatura o el título. La tecla `/` enfoca y selecciona la búsqueda desde fuera de los campos y del iframe. **Sorprendeme** propone un tema de los resultados sin reproducirlo. El corazón guarda un favorito en el navegador actual. El botón de copiar arma un texto para mandar por WhatsApp.
+
+Con un tema real se abre un único video en el [reproductor oficial de YouTube](https://developers.google.com/youtube/iframe_api_reference). Usá sus controles para iniciar o pasar a pantalla completa. Si la inserción está bloqueada, usá **Abrir en YouTube** y volvé al catálogo manualmente. Cuando termina un video incrustado, la app recupera la vista anterior sin adelantar a otro tema. Podés salir antes con **Volver al catálogo**.
+
+### Si un video no carga
+
+- **Inserción deshabilitada** — La importación detectó que ese video solo se puede abrir en YouTube.
+- **Error 101 o 150** — YouTube rechazó la reproducción integrada. En la PC, verificá que estés en [modo TV con localhost](http://localhost:4200/#/tv). Si persiste, usá **Abrir en YouTube** o elegí otra versión del tema que permita inserción. El [dato de inserción del catálogo](https://developers.google.com/youtube/v3/docs/videos#status.embeddable) no garantiza la reproducción en todos los sitios.
+- **Error 153** — YouTube no pudo identificar el origen. Usá la dirección HTTP local o la dirección HTTPS publicada y revisá si una extensión de privacidad bloquea el encabezado `Referer`.
+
+La clave de la API solo se usa para importar. Cambiarla no modifica los [permisos del reproductor](https://developers.google.com/youtube/iframe_api_reference#onError).
+
+### Pruebas automáticas
+
+Para correr las pruebas con Chrome instalado, usá lo siguiente.
+
+```powershell
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:e2e
+node tests/preview.mjs
+```
+
+Para usar Edge en las pruebas, definí `$env:BROWSER_CHANNEL = "msedge"` antes de ejecutarlas. Los tests de Node simulan la API y cubren 123 entradas, paginación, duplicados, segunda página fallida, numeración por encima de 999, etiquetas, importación por consola y búsqueda. Playwright usa dos contextos separados en Chrome, una API de reproducción simulada y un servidor local de archivos para las pruebas. La vista previa guarda capturas de la compilación en `test-results`. Estas pruebas no consumen cuota ni reproducen videos reales.
+
+Para comprobar la integración real, importá una lista propia y abrí la vista TV desde la vista previa HTTP o el sitio HTTPS. Elegí un tema con inserción habilitada, probá pantalla completa y dejalo llegar al final. Confirmá que volvés al mismo resultado. Si un video no permite inserción, verificá su enlace externo. Si el reproductor muestra un error de identificación, revisá que el navegador permita enviar el origen HTTP al reproductor y que no se haya abierto el archivo con `file://`.

@@ -1,0 +1,12 @@
+node_modules/
+.angular/
+dist/
+.generated/
+.env
+.env.*
+!.env.example
+data/playlist.txt
+data/library.json
+data/*.tmp
+test-results/
+*.log

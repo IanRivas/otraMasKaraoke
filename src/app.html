@@ -1,0 +1,196 @@
+<header>
+  <div class="wrap top">
+    <a class="brand" routerLink="/catalogo" aria-label="Otra Más, inicio">
+      <img src="marca.svg" width="43" height="43" alt="">Otra Más
+    </a>
+    <nav aria-label="Vistas">
+      <a routerLink="/catalogo" [attr.aria-current]="!tv ? 'page' : null"><om-icon name="catalog"/>Catálogo</a>
+      <a routerLink="/tv" [attr.aria-current]="tv ? 'page' : null"><om-icon name="tv"/><span class="long">Modo TV</span><span class="short">TV</span></a>
+    </nav>
+    <button class="control share" aria-label="Copiar link para compartir" title="Copiar link para compartir" (click)="copy()">
+      <om-icon name="link"/><span>Compartir catálogo</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-label="Buscar canciones">
+    <div class="wave left" aria-hidden="true"></div><div class="wave right" aria-hidden="true"></div>
+    <h1>¿Qué querés cantar?</h1>
+    <div class="search-area wrap">
+      <label class="search">
+        <om-icon name="search"/>
+        <input #searchBox type="text" aria-label="Buscar por número, canción o artista" placeholder="Buscá por número, canción o artista"
+          autocomplete="off" spellcheck="false" [value]="query()" (input)="query.set(searchBox.value)" (keydown.escape)="query.set('')">
+        @if (query()) {
+          <button aria-label="Borrar búsqueda" (click)="query.set(''); searchBox.focus()"><om-icon name="close"/></button>
+        } @else { <kbd>/</kbd> }
+      </label>
+      <button class="primary surprise" aria-label="Sorprendeme" title="Sorprendeme" (click)="surprise()" [disabled]="!filtered().length">
+        <om-icon name="shuffle"/><span>Sorprendeme</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="genres">
+      <div #chips class="chips" role="group" aria-label="Géneros" (scroll)="checkScroll()">
+        <button [attr.aria-pressed]="genre() === ''" (click)="genre.set('')"><om-icon name="sound"/>Todos</button>
+        @for (g of genres(); track g) {
+          <button [attr.aria-pressed]="genre() === g" (click)="genre.set(genre() === g ? '' : g)">{{ g }}</button>
+        }
+      </div>
+      @if (canGoBack()) {
+        <div class="edge prev"><button aria-label="Géneros anteriores" (click)="scrollGenres(-1)"><om-icon name="right"/></button></div>
+      }
+      @if (canGoForward()) {
+        <div class="edge"><button aria-label="Más géneros" (click)="scrollGenres(1)"><om-icon name="right"/></button></div>
+      }
+    </div>
+
+    <section aria-labelledby="songs-title">
+      <div class="toolbar">
+        <div class="results" aria-live="polite">
+          <h2 id="songs-title">Canciones</h2>
+          <span class="count">{{ filtered().length }}</span>
+          @if (catalog()?.demo) {
+            <span class="demo" title="Canciones ficticias sin video">Demo</span>
+          }
+        </div>
+        <div class="filters">
+          <label class="control language" [class.on]="language()">
+            <om-icon name="globe"/><span>{{ language() || 'Idioma' }}</span><om-icon name="down"/>
+            <select #lang aria-label="Idioma" [value]="language()" (change)="language.set(lang.value)">
+              <option value="">Todos los idiomas</option>
+              @for (l of languages(); track l) { <option [value]="l">{{ l }}</option> }
+            </select>
+          </label>
+          <button class="control fav-filter" [attr.aria-pressed]="onlyFavorites()" (click)="onlyFavorites.set(!onlyFavorites())" aria-label="Favoritos">
+            <om-icon name="heart"/><span>Favoritos</span>
+          </button>
+          <div class="switch" role="group" aria-label="Presentación">
+            <button (click)="list.set(false)" [attr.aria-pressed]="!list()" title="Ver cuadrícula" aria-label="Ver cuadrícula"><om-icon name="grid"/></button>
+            <button (click)="list.set(true)" [attr.aria-pressed]="list()" title="Ver lista" aria-label="Ver lista"><om-icon name="list"/></button>
+          </div>
+        </div>
+      </div>
+
+      @if (hasFilters()) {
+        <div class="active">
+          <span>{{ filterSummary() }}</span>
+          <button (click)="clear()"><om-icon name="close"/>Limpiar filtros</button>
+        </div>
+      }
+      @if (error()) {
+        <div class="state" role="alert">
+          <h3>No se pudo cargar el catálogo</h3>
+          <button class="control" (click)="load()">Volver a intentar</button>
+        </div>
+      } @else if (!catalog()) {
+        <p class="state" role="status">Cargando canciones…</p>
+      } @else {
+        <div class="tracks" [class.rows]="list()" [class.tv]="tv">
+          @for (song of filtered(); track song.id) {
+            <article [attr.data-code]="song.code" [style.--digits]="song.code.length">
+              <button class="track" (click)="choose(song)" [attr.aria-label]="(tv && !catalog()?.demo ? 'Reproducir ' : 'Ver ') + song.code + ' ' + song.name">
+                <span class="code"><span>#</span>{{ song.code }}</span>
+                <span class="cover">
+                  <ng-container *ngTemplateOutlet="art; context: { $implicit:song }"/>
+                  @if (song.time) { <span class="time">{{ song.time }}</span> }
+                  @if (tv && !catalog()?.demo) {
+                    <span class="play"><om-icon [class.play-icon]="song.embeddable" [name]="song.embeddable ? 'play' : 'external'"/></span>
+                  }
+                </span>
+                <span class="description">
+                  <strong [title]="song.name">{{ song.name }}</strong>
+                  @if (song.artist) { <span class="artist">{{ song.artist }}</span> }
+                  <span class="genre" [attr.data-genre]="song.genres[0]">{{ song.genres.join(' · ') }}</span>
+                </span>
+              </button>
+              @if (!catalog()?.demo) {
+                <a class="source" [href]="'https://www.youtube.com/watch?v=' + song.id" target="_blank" rel="noopener"
+                  [title]="song.title + ' · ' + song.channel + ' · YouTube'">
+                  <span>YouTube · {{ song.channel }}</span>
+                  @if (song.title !== song.name) { <span>{{ song.title }}</span> }
+                </a>
+              }
+              <button class="favorite" [attr.aria-pressed]="favorites().has(song.id)"
+                [attr.aria-label]="(favorites().has(song.id) ? 'Quitar de favoritos ' : 'Agregar a favoritos ') + song.name"
+                (click)="toggleFavorite(song)"><om-icon name="heart"/></button>
+              <button class="copy" (click)="copy(song)" [attr.aria-label]="'Copiar ' + song.name" title="Copiar canción"><om-icon name="copy"/></button>
+            </article>
+          } @empty {
+            <div class="state" role="status">
+              <om-icon [name]="onlyFavorites() ? 'heart' : 'search'"/>
+              <h3>{{ onlyFavorites() && !favorites().size ? 'Todavía no tenés favoritos' : 'No encontramos canciones' }}</h3>
+              <p>{{ onlyFavorites() && !favorites().size ? 'Tocá el corazón de una canción para guardarla acá.' : 'Probá con otro número, artista o género.' }}</p>
+            </div>
+          }
+        </div>
+        <footer>
+          @if (catalog()?.demo) { <span>Demo · Canciones ficticias sin video</span> }
+          @else {
+            <details>
+              <summary>Videos de YouTube · Privacidad y condiciones</summary>
+              <p>Otra Más usa los servicios de la API de YouTube. Al usar el sitio aceptás los
+                <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Términos de YouTube</a>.
+                Las miniaturas y el reproductor se cargan desde YouTube, que puede recibir tu dirección IP
+                y usar cookies según la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.
+              </p>
+              <p>Las búsquedas se hacen en este dispositivo. Los favoritos se guardan en tu navegador.
+                Podés quitarlos con el corazón o borrando los datos del sitio.</p>
+            </details>
+          }
+          <span>Actualizado el {{ updated() }}</span>
+        </footer>
+      }
+    </section>
+  </div>
+</main>
+
+<ng-template #art let-song>
+  @if (song.art != null) {
+    <span class="art" style="background-image:url('portadas.jpg')" [style.background-position]="song.position"></span>
+  } @else if (song.thumbnail) {
+    <img [src]="song.thumbnail" alt="" loading="lazy" (error)="$any($event.target).hidden = true">
+  } @else if (!tv || suggested()) {
+    <om-icon name="note"/>
+  }
+</ng-template>
+
+<dialog #dialog [class.watching]="playing()" aria-label="Canción y opciones" (cancel)="$event.preventDefault(); close()"
+  (click)="onDialogClick($event)">
+  @if (playing()) {
+    <om-player [track]="selection()!" (exit)="close()"/>
+  } @else {
+    <div class="detail">
+      <button class="dismiss" aria-label="Cerrar" autofocus (click)="close()"><om-icon name="close"/></button>
+      @if (manual()) {
+        <h2>Copiá a mano</h2>
+        <p>Tu navegador no permitió copiar automáticamente.</p>
+        <input readonly [value]="manual()" aria-label="Texto para copiar" (click)="$any($event.target).select()">
+      } @else if (selection(); as song) {
+        <div class="cover"><ng-container *ngTemplateOutlet="art; context: { $implicit:song }"/></div>
+        <div class="detail-title">{{ suggested() ? 'Te sugerimos' : 'Canción' }} #{{ song.code }}</div>
+        <h2>{{ song.name }}</h2>
+        @if (song.artist) { <strong>{{ song.artist }}</strong> }
+        <p>{{ song.genres.join(' · ') }} · {{ song.language }}{{ song.time ? ' · ' + song.time : '' }}</p>
+        @if (catalog()?.demo) {
+          <p>Demo · Esta canción es ficticia y no tiene video.</p>
+        } @else {
+          <a class="original" [href]="'https://www.youtube.com/watch?v=' + song.id" target="_blank" rel="noopener">{{ song.title }} · {{ song.channel }} · YouTube <om-icon name="external"/></a>
+        }
+        <div class="actions">
+          @if (suggested()) { <button class="control" (click)="surprise()"><om-icon name="shuffle"/>Otra</button> }
+          @if (tv && !catalog()?.demo) {
+            <button class="primary" (click)="playing.set(true)"><om-icon name="play"/>Reproducir</button>
+          } @else {
+            <button class="primary" (click)="copy(song)"><om-icon name="copy"/>Copiar canción</button>
+          }
+        </div>
+      }
+    </div>
+  }
+  @if (message() && dialog.open && !playing()) { <span class="toast" role="status">{{ message() }}</span> }
+</dialog>
+@if (message() && !dialog.open) { <span class="toast" role="status"><om-icon name="check"/>{{ message() }}</span> }

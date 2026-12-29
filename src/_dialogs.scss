@@ -1,0 +1,108 @@
+dialog {
+  background: #181b30;
+  color: var(--ink);
+  border-radius: 20px;
+  border: 1px solid #393955;
+  padding: 0;
+  width: min(425px, 92vw);
+  box-shadow: 0 18px 80px #0008;
+  &::backdrop { background: #050614cc; backdrop-filter: blur(8px); }
+}
+.detail {
+  padding: 30px 24px 24px;
+  overflow-wrap: anywhere;
+  .cover { width: calc(100% + 48px); margin: -30px -24px 20px; }
+  .dismiss {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #0c0e1cdb;
+    z-index: 1;
+  }
+  h2 { font-size: 1.65rem; margin: 4px 0; }
+  p, .original { display:block; color: #c1c1d9; margin-top: 12px; font-size: .94rem; }
+  .original { color: var(--violet); }
+  input {
+    background: #0e1021;
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .actions {
+    display: flex;
+    margin-top: 24px;
+    gap: 10px;
+    button { height: 48px; border-radius: 12px; font-size: .94rem; }
+    .primary { padding:0 12px; flex:1; }
+  }
+}
+.detail-title { font-weight: 700; color: var(--violet); }
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  background: #ede9ff;
+  color: #231e39;
+  padding: 13px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 25px #05061c77;
+}
+.watching {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: #070810;
+}
+.cinema {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  .video {
+    width: min(100%, max(356px, (100dvh - 150px) * 16 / 9));
+    aspect-ratio: 16/9;
+    background: #000;
+    iframe { width: 100%; height: 100%; display: block; border: 0; }
+  }
+  .player-heading, .player-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+    font-size: .9rem;
+  }
+  strong { font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow:ellipsis; }
+  .player-footer span { color: var(--muted); }
+  .unavailable {
+    padding: 10vh 16px;
+    max-width: 46rem;
+    text-align: center;
+    font-size: 1.15rem;
+    p { color: var(--muted); margin-top: 12px; }
+    .control { margin-top: 24px; white-space: normal; color: var(--violet); }
+  }
+}
+@media (max-width:700px) {
+  .cinema {
+    padding-inline: 0;
+    .player-heading, .player-footer { flex-wrap:wrap; gap:12px; padding-inline: 12px; }
+  }
+}
