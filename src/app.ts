@@ -1,7 +1,7 @@
 import { Component, computed, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Catalog, genres, indexSong, search, songText, Track } from './library';
+import { Catalog, categories, Category, genres, indexSong, search, songText, Track } from './library';
 import { Icon } from './icon';
 import { PlayerView } from './player';
 
@@ -28,7 +28,16 @@ export class LibraryView implements OnDestroy {
     return date ? new Date(date).toLocaleDateString('es-AR', { day:'numeric', month:'short', year:'numeric' }) : '';
   });
   readonly tracks = computed(() => (this.catalog()?.songs ?? []).map(indexSong));
-  readonly genres = computed(() => [...new Set([...genres, ...this.tracks().flatMap(s => s.genres)])]);
+  readonly categories = computed(() => categories.filter(c => this.tracks().some(song => song.category === c)));
+  readonly category = signal<Category | ''>('');
+  readonly inCategory = computed(() => {
+    const category = this.category();
+    return category ? this.tracks().filter(song => song.category === category) : this.tracks();
+  });
+  readonly genres = computed(() => {
+    const available = new Set(this.inCategory().flatMap(song => song.genres));
+    return this.category() ? [...available] : [...new Set([...genres, ...available])];
+  });
   readonly languages = computed(() => [...new Set(this.tracks().map(s => s.language))].sort());
   readonly query = signal('');
   readonly genre = signal('');
@@ -37,12 +46,12 @@ export class LibraryView implements OnDestroy {
   readonly favorites = signal(favorites());
   readonly filtered = computed(() => {
     const genre = this.genre(), lang = this.language(), only = this.onlyFavorites(), fav = this.favorites();
-    return search(this.tracks().filter(song =>
+    return search(this.inCategory().filter(song =>
       (!genre || song.genres.includes(genre)) && (!lang || lang === song.language)
       && (!only || fav.has(song.id))), this.query());
   });
-  readonly hasFilters = computed(() => !!(this.query() || this.genre() || this.language() || this.onlyFavorites()));
-  readonly filterSummary = computed(() => [this.genre(), this.language(), this.onlyFavorites() ? 'Favoritos' : ''].filter(Boolean).join(' · '));
+  readonly filterSummary = computed(() => [this.category(), this.genre(), this.language(), this.onlyFavorites() ? 'Favoritos' : ''].filter(Boolean).join(' · '));
+  readonly hasFilters = computed(() => !!(this.query() || this.filterSummary()));
   readonly list = signal(!this.tv && window.matchMedia('(max-width: 700px)').matches);
   readonly selection = signal<Track | null>(null);
   readonly playing = signal(false);
@@ -97,8 +106,14 @@ export class LibraryView implements OnDestroy {
     el.scrollBy({ left: direction * el.clientWidth * 0.7, behavior: 'smooth' });
   }
 
+  setCategory(category: Category | '') {
+    this.category.set(this.category() === category ? '' : category);
+    if (!category || !this.genres().includes(this.genre())) this.genre.set('');
+    this.resize();
+  }
+
   clear() {
-    this.genre.set('');
+    this.setCategory('');
     this.language.set('');
     this.query.set('');
     this.onlyFavorites.set(false);

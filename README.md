@@ -18,7 +18,7 @@ Set-Location C:\Develop\Karaoke
 node --version
 npm.cmd --version
 npm.cmd ci
-npm.cmd run demo
+npm.cmd start
 ```
 
 Si NVM indica que no hay versión activa, ejecutá `nvm list` y activá una versión instalada compatible con `nvm use 24.22.3`. En esta PC también podés usar la instalación ya existente solo para la ventana actual, antes de los comandos de npm.
@@ -31,7 +31,9 @@ Abrí el [catálogo local](http://localhost:4200/#/catalogo) o [modo TV local](h
 
 Para las pruebas de reproducción usá `localhost`. En esta PC algunos videos devolvieron el error 150 al abrir la app desde `127.0.0.1` y cargaron desde `localhost`. Los favoritos se guardan por separado para cada dirección.
 
-La demo usa 20 canciones ficticias de `data/demo.json` y [portadas originales](data/arte.md). Buscá `042` para encontrar **Olas de diciembre**. No hay videos en la demo. `npm.cmd run demo` la abre incluso si ya tenés una importación, sin modificar la biblioteca. `npm.cmd start` y `npm.cmd run build` usan la biblioteca cuando existe y la demo en una instalación sin biblioteca. Cerrá la vista previa antes de cambiar de modo o compilar.
+`npm.cmd start` usa la biblioteca local si existe. En una copia recién descargada de Git, abre el catálogo guardado en `public/catalogo.json`. No necesitás una clave para ver ese catálogo.
+
+Para probar la demo, detené la vista previa con Ctrl+C y ejecutá `npm.cmd run demo`. Usa 20 canciones ficticias de `data/demo.json` y [portadas originales](data/arte.md). Buscá `042` para encontrar **Olas de diciembre**. La demo se prepara en `.generated/` y conserva intacto el catálogo de producción.
 
 ## 2. Usar tu playlist de YouTube
 
@@ -61,7 +63,9 @@ El importador local consulta [playlistItems.list](https://developers.google.com/
 
 **Conservá `data/library.json` en tu PC.** Sus campos `codes` y `songs` guardan la numeración histórica y la última importación válida. El importador valida el resultado completo y los reemplaza juntos. Una falla de red, una lista vacía o un archivo inválido interrumpen el proceso. Los códigos de videos retirados quedan reservados. Si cambiás de PC, trasladá el archivo y las etiquetas de forma privada. Perder esa asignación puede cambiar los números.
 
-## 3. Cargar artistas, idiomas, géneros y alias
+## 3. Cargar artistas, idiomas, géneros, categorías y alias
+
+**Anime** y **Juegos** son categorías independientes del género musical. En el catálogo y en modo TV, tocá una para ver los géneros disponibles en esa selección. Podés combinarla con un género, idioma, favoritos o una búsqueda como `Persona 5` o `opening`. **Todos** quita la categoría y el género. **Limpiar filtros** restablece todo.
 
 Para clasificar varias canciones juntas, ejecutá lo siguiente.
 
@@ -71,6 +75,8 @@ npm.cmd run etiquetas
 
 Abrí [el editor local](http://127.0.0.1:4310). Filtrá por texto o género, tildá canciones o elegí **Seleccionar visibles**. La selección se mantiene al filtrar. Revisá el total, escribí uno o varios géneros separados por comas y elegí agregar, reemplazar o quitar. Hacé clic en **Aplicar**. Al terminar, usá **Descargar etiquetas.json** y reemplazá **`C:\Develop\Karaoke\data\etiquetas.json`** por la descarga. Detené el editor con Ctrl+C. Volvé a iniciar la vista previa o compilá. El editor se ejecuta únicamente en la PC y los cambios se guardan al reemplazar el archivo.
 
+Para clasificar nuevos temas en el editor, seleccioná las canciones y elegí **Anime**, **Juegos** o **Quitar categoría**. Pulsá **Aplicar categoría**. Esto conserva los géneros y demás etiquetas. Descargá y guardá el archivo como se indica arriba. Los videos nuevos requieren clasificación manual.
+
 También podés editar ese JSON en UTF-8. Usá el `videoId` que muestra el editor o la propiedad `id` en `data/library.json`. Este ejemplo tiene un ID ilustrativo.
 
 ```json
@@ -79,6 +85,7 @@ También podés editar ese JSON en UTF-8. Usá el `videoId` que muestra el edito
     "name": "Nombre para mostrar",
     "artist": "Artista",
     "language": "Español",
+    "category": "Anime",
     "genres": ["Pop", "Baladas"],
     "aliases": ["Otro nombre", "Abreviatura"]
   }
@@ -87,7 +94,28 @@ También podés editar ese JSON en UTF-8. Usá el `videoId` que muestra el edito
 
 Los campos son opcionales. El título y canal originales siguen disponibles como fuente de YouTube. Los temas sin nombre personalizado usan el título original y los que no tienen género muestran **Sin clasificar**. El canal no se toma como artista. Las etiquetas sobreviven a cada importación y se combinan al compilar. **Todo lo que cargues para los temas activos, incluidos los alias, será público.**
 
-## 4. Compilar y publicar a mano en Netlify
+## 4. Publicar el catálogo local en Netlify
+
+### Sitio conectado a Git
+
+El archivo que tiene que llegar a Git es **`public/catalogo.json`**. Contiene los temas activos, números y etiquetas de la última preparación local. Cualquiera con acceso al repositorio o al sitio podrá ver esos datos, incluso si la playlist es no listada. Mantené `.env`, `data/playlist.txt` y `data/library.json` fuera de Git.
+
+El [archivo de configuración de Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/) de este proyecto es [netlify.toml](netlify.toml). Ejecuta `npm run build:deploy` desde la raíz y publica `dist/otra-mas/browser`. Angular copia el JSON sin modificarlo y la verificación compara los archivos byte por byte. Si falta el catálogo, está dañado o es una demo, el deploy falla. En Netlify no configures la clave, la URL de la playlist ni un comando de importación.
+
+La primera vez, incluí en el commit la configuración, los scripts, el código de las vistas, las etiquetas y el JSON público. Después, para actualizar el mismo sitio, hacé lo siguiente en la PC que conserva `data/library.json`.
+
+1. Si agregaste videos en YouTube, ejecutá `npm.cmd run actualizar`. Si solo editaste etiquetas, ejecutá `npm.cmd run build`. Ambos dejan actualizado `public/catalogo.json`. Para preparar solo el JSON desde la biblioteca local, sin llamar a YouTube, también podés usar `node tools/prepare.mjs`.
+2. Verificá los cambios con `git status --short` y subí el catálogo y las etiquetas a la rama que usa Netlify. Este ejemplo usa `main`.
+
+```powershell
+git add public/catalogo.json data/etiquetas.json
+git commit -m "Actualizar el catálogo de karaoke"
+git push origin main
+```
+
+3. Cuando termine el deploy, abrí `https://tu-sitio.netlify.app/catalogo.json` y verificá `"demo":false` y la fecha `updatedAt`. Recargá la vista TV y el catálogo. El enlace que compartís sigue siendo el mismo.
+
+### Publicación manual
 
 Para compilar a partir de la última importación, incluso sin clave, usá lo siguiente.
 
@@ -116,7 +144,7 @@ Get-Content -Raw -Encoding UTF8 .\dist\otra-mas\browser\catalogo.json |
 
 ### Renovar o eliminar antes de 30 días
 
-Programá una revisión, por ejemplo cada 25 días desde la fecha de importación visible al pie. Antes de que se cumplan 30 días, renová los datos de YouTube con `npm.cmd run actualizar` y publicá la salida nueva. Compilar la misma copia no renueva los datos. Si no podés renovarlos, retirá el sitio o publicá una versión sin esos datos. Eliminá también las copias vencidas de `data/library.json`, `.generated`, `dist`, respaldos y despliegues anteriores que sigan accesibles, incluidos sus enlaces individuales en Netlify. Revisá los IDs de temas retirados y los datos de API que ya no correspondan. Si eliminás el mapa de códigos se pierde la numeración. Consultá las [políticas de datos de YouTube, sección III.E.4](https://developers.google.com/youtube/terms/developer-policies).
+Programá una revisión, por ejemplo cada 25 días desde la fecha de importación visible al pie. Antes de que se cumplan 30 días, renová los datos de YouTube con `npm.cmd run actualizar` y publicá la salida nueva. Compilar la misma copia no renueva los datos. Si no podés renovarlos, retirá el sitio o publicá una versión sin esos datos. Revisá y eliminá las copias vencidas de `data/library.json`, `public/catalogo.json`, `.generated`, `dist`, respaldos, historial de Git y despliegues anteriores que sigan accesibles, incluidos sus enlaces individuales en Netlify. Actualizar un archivo en Git conserva las versiones anteriores en su historial. Si preferís evitar guardar estos datos en el historial, usá la publicación manual sin subir el JSON al repositorio. Si eliminás el mapa de códigos se pierde la numeración. Consultá las [políticas de datos de YouTube, sección III.E.4](https://developers.google.com/youtube/terms/developer-policies).
 
 ## 5. Cantar y probar
 

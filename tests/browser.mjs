@@ -17,6 +17,7 @@ const simulated = {
     artist:'Artista de ejemplo',
     channel:'Canal de la prueba',
     genres:i === 1 ? [] : ['Rock nacional','Indie'],
+    category:i === 1 || i === 2 ? 'Anime' : i === 3 ? 'Juegos' : undefined,
     language:'Español',
     duration:180,
     aliases:['otro alias'],
@@ -153,6 +154,21 @@ try {
 
   library = simulated;
   await Promise.all([open(tv,'/?test=1#/tv'),open(phone,'/?test=1#/catalogo')]);
+  const chip = (page, name) => page.getByRole('button',{name,exact:true});
+  await chip(phone,'Anime').click();
+  await phone.waitForFunction(()=>document.querySelectorAll('article').length===2);
+  await chip(phone,'Indie').click();
+  await phone.waitForFunction(()=>document.querySelectorAll('article').length===1);
+  assert.equal(await phone.locator('article').getAttribute('data-code'),'003');
+  assert.match(await phone.locator('article .genre').innerText(),/Anime · Rock nacional · Indie/);
+  await phone.getByText('Limpiar filtros').click();
+  await phone.waitForFunction(()=>document.querySelectorAll('article').length===43);
+  await chip(tv,'Juegos').click();
+  await tv.waitForFunction(()=>document.querySelectorAll('article').length===1);
+  assert.equal(await tv.locator('article').getAttribute('data-code'),'004');
+  await chip(tv,'Todos').click();
+  await tv.waitForFunction(()=>document.querySelectorAll('article').length===43);
+  console.log('✓ Anime y Juegos, combinación con género y limpieza de filtros en celular y TV');
   await code(phone,'1000').scrollIntoViewIfNeeded();
   await noOverflow(phone);
   assert.ok(await code(phone,'1000').evaluate(article => {
@@ -245,9 +261,15 @@ try {
 
   await copyFile('data/demo.json',join(temp.path,'demo.json'));
   await writeFile(join(temp.path,'etiquetas.json'),JSON.stringify({'demo-2':{artist:'Lola Vega',aliases:['lv']}}));
-  localEditor = await editor(0,temp.path);
+  localEditor = await editor(0,temp.path,true);
   await tv.goto('http://127.0.0.1:'+localEditor.address().port);
   await tv.locator('#query').fill('Lola');
+  await tv.locator('#all').click();
+  await tv.locator('#category').selectOption('Juegos');
+  await tv.locator('#assign').click();
+  await tv.locator('#query').fill('');
+  await tv.locator('#categoryFilter').selectOption('Juegos');
+  assert.equal(await tv.locator('main label').count(),2);
   await tv.locator('#all').click();
   await tv.locator('#genre').fill('Indie, Soul');
   await tv.locator('#apply').click();
@@ -257,6 +279,7 @@ try {
   assert.equal(file.suggestedFilename(),'etiquetas.json');
   const meta = JSON.parse(await readFile(await file.path(),'utf8'));
   assert.equal(Object.keys(meta).length,2);
+  assert.equal(meta['demo-2'].category,'Juegos');
   assert.deepEqual(meta['demo-2'].aliases,['lv']);
   assert.deepEqual(meta['demo-20'].genres,['Pop','Indie','Soul']);
   assert.deepEqual(errors,[]);

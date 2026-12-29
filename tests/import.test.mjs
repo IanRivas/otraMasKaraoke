@@ -12,7 +12,7 @@ const playlist = 'PL0123_abcdEFG890123456';
 const key = 'offline_test_credential';
 const id = n => 'Test' + String(n).padStart(7,'0');
 const ids = Array.from({length:123}, (_,i) => id(i+1));
-const tags = { [id(42)]: { name:'La vuelta', artist:'Martina', language:'Español', genres:['Pop','Salsa'], aliases:['L.V.'] } };
+const tags = { [id(42)]: { name:'La vuelta', artist:'Martina', language:'Español', genres:['Pop','Salsa'], category:'Anime', aliases:['L.V.'] } };
 
 async function setup(t) {
   const folder = await mkdtempDisposable(join(tmpdir(),'otra-mas-'));
@@ -83,6 +83,7 @@ test('reordenar, quitar y volver a agregar conserva números y etiquetas, inclus
   assert.equal(catalog.songs.at(-1).code,'124');
   assert.deepEqual(meta,tags);
   assert.equal(catalog.songs.find(x=>x.id===id(42)).name,'La vuelta');
+  assert.equal(catalog.songs.find(x=>x.id===id(42)).category,'Anime');
   await run([id(1), ...Array.from({length:876},(_,i)=>id(125+i))]);
   const result = await getCatalog(config.dir);
   assert.equal(result.catalog.songs[0].code,'001');
@@ -124,6 +125,7 @@ test('acepta enlaces oficiales e ID y rechaza dominios engañosos, protocolo o I
   assert.equal(seconds('P1DT2H3M4S'),93784);
   assert.throws(()=>seconds('PTxx'));
   assert.throws(()=>validateTags({[id(1)]:{genres:'Pop'}}));
+  assert.throws(()=>validateTags({[id(1)]:{category:'Pop'}}));
   assert.throws(()=>validateTags({[id(1)]:{private:'no publicar'}}));
 });
 
@@ -166,7 +168,7 @@ test('terminal inicial, .env local, enlace recordado, reintento y preparación s
   assert.match(retry.stderr,/No se modificó/);
   await writeFile(join(dir,'.env'),'');
   assert.equal(run('prepare').status,0);
-  const file = join(dir,'.generated','catalogo.json');
+  const file = join(dir,'public','catalogo.json');
   const data = await readFile(file,'utf8');
   assert.equal(JSON.parse(data).songs[0].name,'La vuelta');
   for (const value of [playlist,key,'YOUTUBE_API_KEY']) assert.ok(!data.includes(value));

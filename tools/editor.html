@@ -27,12 +27,13 @@
 </style>
 <h1>Otra Más · Editor local</h1>
 <p id="mode"></p>
-<p>Filtrá, seleccioná canciones y asignales géneros. Podés escribir varios separados por comas.
+<p>Filtrá, seleccioná canciones y asignales géneros o una categoría. Separá los géneros con comas.
 Descargá el resultado y reemplazá <code>data/etiquetas.json</code> antes de compilar.</p>
 <section>
   <div>
     <input type="search" aria-label="Buscar" placeholder="Número, canción, artista o alias" id="query">
     <select id="filter" aria-label="Filtrar por género"></select>
+    <select id="categoryFilter" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
     <button id="all">Seleccionar visibles</button>
     <button id="none">Deseleccionar</button>
   </div>
@@ -41,6 +42,10 @@ Descargá el resultado y reemplazá <code>data/etiquetas.json</code> antes de co
     <datalist id="options"></datalist>
     <select id="operation" aria-label="Acción"><option>Agregar</option><option>Reemplazar</option><option>Quitar todos</option></select>
     <button id="apply">Aplicar</button>
+  </div>
+  <div>
+    <select id="category" aria-label="Categoría para asignar"></select>
+    <button id="assign">Aplicar categoría</button>
     <button id="save">Descargar etiquetas.json</button>
   </div>
   <output aria-live="polite"></output>
@@ -48,11 +53,18 @@ Descargá el resultado y reemplazá <code>data/etiquetas.json</code> antes de co
 <main></main>
 <script type="module">
 const el = id => document.getElementById(id);
-const { catalog, meta, genres } = await (await fetch('/datos')).json();
+const { catalog, meta, genres, categories } = await (await fetch('/datos')).json();
 el('mode').textContent = catalog.demo ? 'Modo demo · Las etiquetas de práctica solo afectan a las canciones ficticias.' : 'Catálogo local de YouTube';
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const selected = new Set();
 const filter = el('filter');
+const categoryFilter = el('categoryFilter');
+const category = el('category');
+for (const name of categories) {
+  categoryFilter.add(new Option(name,name));
+  category.add(new Option(name,name));
+}
+category.add(new Option('Quitar categoría',''));
 let visible = [];
 function genresFor(s) { return meta[s.id]?.genres ?? s.genres; }
 function updateOptions() {
@@ -65,11 +77,14 @@ function updateOptions() {
 function updateCount() {
   document.querySelector('output').textContent = visible.length + ' visibles · ' + selected.size + ' seleccionadas en total';
   el('apply').disabled = !selected.size;
+  el('assign').disabled = !selected.size;
 }
 function render() {
   const terms = normalize(el('query').value).split(' ');
   visible = catalog.songs.filter(s => {
-    const text = normalize([s.code,s.name,s.artist,s.title,...s.aliases].join(' '));
+    const cat = meta[s.id]?.category;
+    if (categoryFilter.value && cat !== categoryFilter.value) return false;
+    const text = normalize([s.code,s.name,s.artist,s.title,...s.aliases,cat,...genresFor(s)].join(' '));
     const match = filter.value === '-' ? !genresFor(s).length : !filter.value || genresFor(s).includes(filter.value);
     return match && terms.every(t => text.includes(t));
   });
@@ -90,15 +105,24 @@ function render() {
     text.append(id);
     const code = document.createElement('strong');
     code.textContent = '#' + s.code;
-    label.append(box,code,text,genresFor(s).join(' · ') || 'Sin clasificar');
+    const info = [meta[s.id]?.category, genresFor(s).join(' · ') || 'Sin clasificar'].filter(Boolean);
+    label.append(box,code,text,info.join(' · '));
     return label;
   });
   document.querySelector('main').replaceChildren(...rows);
   updateCount();
 }
-el('query').oninput = filter.onchange = render;
+el('query').oninput = filter.onchange = categoryFilter.onchange = render;
 el('all').onclick = () => { visible.forEach(s => selected.add(s.id)); render(); };
 el('none').onclick = () => { selected.clear(); render(); };
+el('assign').onclick = () => {
+  for (const id of selected) {
+    if (category.value) meta[id] = { ...meta[id], category:category.value };
+    else if (meta[id]) delete meta[id].category;
+  }
+  selected.clear();
+  render();
+};
 el('apply').onclick = () => {
   const op = el('operation').selectedIndex;
   const values = el('genre').value.split(',').map(g => g.trim()).filter(Boolean);

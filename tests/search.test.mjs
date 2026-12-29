@@ -22,3 +22,14 @@ test('busca por palabras, tildes, alias y títulos originales sin depender del o
   assert.equal(songText(tracks[1]),'#042 · Amaneció · Maia & Sol');
   assert.equal(timeLabel(3631),'1:00:31');
 });
+
+test('combina la categoría con el género, los alias de una serie y el código',()=>{
+  const songs = [
+    indexSong({...tracks[0],category:'Anime',genres:['J-rock'],aliases:['Serie Uno','Openings']}),
+    indexSong({...tracks[1],category:'Juegos',genres:['Jazz','Funk'],aliases:['Persona 5']})
+  ];
+  assert.equal(search(songs, 'opening anime')[0].code,'001');
+  assert.equal(search(songs, 'juegos 5 jazz persona')[0].code,'042');
+  assert.equal(search(songs, '042 funk')[0].classification,'Juegos · Jazz · Funk');
+  assert.equal(search(songs, 'anime jazz').length,0);
+});

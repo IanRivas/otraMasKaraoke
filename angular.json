@@ -16,9 +16,7 @@
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
             "assets": [
-              { "glob": "**/*", "input": "public" },
-              { "glob": "catalogo.json", "input": ".generated" },
-              { "glob": "portadas.jpg", "input": ".generated" }
+              { "glob": "**/*", "input": "public" }
             ],
             "styles": ["src/styles.scss"]
           },
@@ -27,14 +25,22 @@
               "outputHashing": "all",
               "budgets": [{ "type": "initial", "maximumWarning": "500kB", "maximumError": "700kB" }]
             },
-            "development": { "optimization": false, "sourceMap": true, "extractLicenses": false }
+            "development": { "optimization": false, "sourceMap": true, "extractLicenses": false },
+            "demo": {
+              "assets": [
+                { "glob": "**/*", "input": "public", "ignore": ["catalogo.json"] },
+                { "glob": "catalogo.json", "input": ".generated" },
+                { "glob": "portadas.jpg", "input": ".generated" }
+              ]
+            }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "development": { "buildTarget": "otra-mas:build:development" }
+            "development": { "buildTarget": "otra-mas:build:development" },
+            "demo": { "buildTarget": "otra-mas:build:development,demo" }
           },
           "defaultConfiguration": "development"
         }

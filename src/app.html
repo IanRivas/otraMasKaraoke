@@ -34,8 +34,13 @@
 
   <div class="wrap">
     <div class="genres">
-      <div #chips class="chips" role="group" aria-label="Géneros" (scroll)="checkScroll()">
-        <button [attr.aria-pressed]="genre() === ''" (click)="genre.set('')"><om-icon name="sound"/>Todos</button>
+      <div #chips class="chips" role="group" aria-label="Categorías y géneros" (scroll)="checkScroll()">
+        <button [attr.aria-pressed]="!category() && !genre()" (click)="setCategory('')"><om-icon name="sound"/>Todos</button>
+        @for (c of categories(); track c) {
+          <button class="category" [attr.aria-pressed]="category() === c" (click)="setCategory(c)">
+            <om-icon [name]="c === 'Anime' ? 'sparkles' : 'gamepad'"/>{{ c }}
+          </button>
+        }
         @for (g of genres(); track g) {
           <button [attr.aria-pressed]="genre() === g" (click)="genre.set(genre() === g ? '' : g)">{{ g }}</button>
         }
@@ -104,7 +109,7 @@
                 <span class="description">
                   <strong [title]="song.name">{{ song.name }}</strong>
                   @if (song.artist) { <span class="artist">{{ song.artist }}</span> }
-                  <span class="genre" [attr.data-genre]="song.genres[0]">{{ song.genres.join(' · ') }}</span>
+                  <span class="genre" [title]="song.classification" [attr.data-genre]="song.genres[0]">{{ song.classification }}</span>
                 </span>
               </button>
               @if (!catalog()?.demo) {
@@ -174,7 +179,7 @@
         <div class="detail-title">{{ suggested() ? 'Te sugerimos' : 'Canción' }} #{{ song.code }}</div>
         <h2>{{ song.name }}</h2>
         @if (song.artist) { <strong>{{ song.artist }}</strong> }
-        <p>{{ song.genres.join(' · ') }} · {{ song.language }}{{ song.time ? ' · ' + song.time : '' }}</p>
+        <p>{{ song.classification }} · {{ song.language }}{{ song.time ? ' · ' + song.time : '' }}</p>
         @if (catalog()?.demo) {
           <p>Demo · Esta canción es ficticia y no tiene video.</p>
         } @else {

@@ -1,1 +1,874 @@
-{}
+{
+  "p_qNHDkCzmA": {
+    "name": "Starting From Zero",
+    "artist": "Justice feat. Michael McDonald",
+    "language": "Inglés",
+    "genres": ["Electrónica", "Pop"],
+    "aliases": ["GTA VI", "GTA 6", "Grand Theft Auto VI"]
+  },
+  "1hxeBh74QbA": {
+    "name": "En la ciudad de la furia",
+    "artist": "Soda Stereo",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "DCiW03wZf7A": {
+    "name": "Persiana americana",
+    "artist": "Soda Stereo",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "Ig_u_Mty0cU": {
+    "name": "De música ligera",
+    "artist": "Soda Stereo",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "-nEXwuoG6sI": {
+    "name": "Signos",
+    "artist": "Soda Stereo",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "TGOwyXUKwHc": {
+    "name": "Té para tres",
+    "artist": "Soda Stereo",
+    "language": "Español",
+    "genres": ["Rock nacional", "Baladas"],
+    "aliases": ["Té para 3"]
+  },
+  "o7WzOH8tBf4": {
+    "name": "Crimen",
+    "artist": "Gustavo Cerati",
+    "language": "Español",
+    "genres": ["Rock nacional", "Baladas"]
+  },
+  "h4LvHGQHoKs": {
+    "name": "Cuando pase el temblor",
+    "artist": "Soda Stereo",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "NLYw97_6Aqs": {
+    "name": "Mil horas",
+    "artist": "Los Abuelos de la Nada",
+    "language": "Español",
+    "genres": ["Rock nacional"],
+    "aliases": ["1000 horas", "Andrés Calamaro"]
+  },
+  "vTvf-DHMp8Q": {
+    "name": "Cómo le digo",
+    "artist": "Rodrigo",
+    "language": "Español",
+    "genres": ["Cuarteto"],
+    "aliases": ["El Potro", "Rodrigo Bueno"]
+  },
+  "tMkQ2NLcnFw": {
+    "name": "Amor clasificado",
+    "artist": "Rodrigo",
+    "language": "Español",
+    "genres": ["Cuarteto"],
+    "aliases": ["El Potro", "Rodrigo Bueno"]
+  },
+  "Zv13h2OH_VE": {
+    "name": "Yo te atrapo, tú me atrapas",
+    "artist": "Claudia Bramnfsette",
+    "language": "Español",
+    "genres": ["Pop"],
+    "category": "Anime",
+    "aliases": ["Sakura Card Captor", "Cardcaptor Sakura", "Sakura Card Captors", "Catch You Catch Me", "Openings", "OP 1"]
+  },
+  "ZUT7wbLFR-I": {
+    "name": "Baka Mitai",
+    "artist": "Takaya Kuroda",
+    "language": "Japonés",
+    "genres": ["Baladas"],
+    "category": "Juegos",
+    "aliases": ["Yakuza", "Like a Dragon", "Bakamitai", "Kazuma Kiryu", "Dame da ne", "Enka"]
+  },
+  "J5etOIJ-XvM": {
+    "name": "Se parece más a ti",
+    "artist": "Jambao",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "RUfduSipgWQ": {
+    "name": "When the Moon’s Reaching Out Stars",
+    "artist": "Azumi Takahashi",
+    "language": "Inglés",
+    "genres": ["Pop"],
+    "category": "Juegos",
+    "aliases": ["Persona 3 Reload", "P3", "P3R", "Atlus", "When the Moon Reaching Out Stars"]
+  },
+  "0OHBvxTc-Kk": {
+    "name": "Time to Make History",
+    "artist": "Shihoko Hirata",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "category": "Juegos",
+    "aliases": ["Persona 4 Golden", "P4", "P4G", "Atlus"]
+  },
+  "Z6V3DPLKSwo": {
+    "name": "Reach Out to the Truth",
+    "artist": "Shihoko Hirata",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "category": "Juegos",
+    "aliases": ["Persona 4", "P4", "Atlus"]
+  },
+  "vhdjl_Iiids": {
+    "name": "Last Surprise",
+    "artist": "Lyn Inaizumi",
+    "language": "Inglés",
+    "genres": ["Jazz", "Funk"],
+    "category": "Juegos",
+    "aliases": ["Persona 5", "P5", "Atlus", "Acid jazz"]
+  },
+  "Q8Yn9NL5tFA": {
+    "name": "Life Will Change",
+    "artist": "Lyn Inaizumi",
+    "language": "Inglés",
+    "genres": ["Funk", "Rock internacional"],
+    "category": "Juegos",
+    "aliases": ["Persona 5", "P5", "Atlus", "Acid jazz"]
+  },
+  "IwkUsWNYdDY": {
+    "name": "Radio",
+    "artist": "Bershy",
+    "language": "Inglés",
+    "genres": ["Pop"],
+    "aliases": ["Dispatch", "Indie pop"]
+  },
+  "tX3w9rCoqss": {
+    "name": "Party Rock Anthem",
+    "artist": "LMFAO",
+    "language": "Inglés",
+    "genres": ["Electrónica", "Pop"],
+    "aliases": ["Dance"]
+  },
+  "DoDlkRBsVT8": {
+    "name": "Sexy and I Know It",
+    "artist": "LMFAO",
+    "language": "Inglés",
+    "genres": ["Electrónica", "Pop"],
+    "aliases": ["Dance"]
+  },
+  "wfZkFAeGbJc": {
+    "name": "Dile",
+    "artist": "Don Omar",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "QI3QrX_V6x0": {
+    "name": "El señor de la noche",
+    "artist": "Don Omar",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "ndifBkkLUZc": {
+    "name": "El tiburón",
+    "artist": "Proyecto Uno",
+    "language": "Español",
+    "genres": ["Merengue"],
+    "aliases": ["Merengue house"]
+  },
+  "6Aqvva2fhaQ": {
+    "name": "Soy una gárgola",
+    "artist": "Randy",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "rqy0L-pD0Yg": {
+    "name": "La botella",
+    "artist": "Mach & Daddy",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "esgg5swVSCw": {
+    "name": "Ciega, sordomuda",
+    "artist": "Shakira",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["Pop latino"]
+  },
+  "7VNJWoVgQVk": {
+    "name": "Loba",
+    "artist": "Shakira",
+    "language": "Español",
+    "genres": ["Pop", "Electrónica"],
+    "aliases": ["She Wolf"]
+  },
+  "s471VLwZ7bc": {
+    "name": "BZRP Music Sessions #53",
+    "artist": "Shakira y Bizarrap",
+    "language": "Español",
+    "genres": ["Pop", "Urbano"],
+    "aliases": ["BZRP 53", "Session 53"]
+  },
+  "1LVcgE4c3AQ": {
+    "name": "La tortura",
+    "artist": "Shakira feat. Alejandro Sanz",
+    "language": "Español",
+    "genres": ["Pop", "Reggaetón"],
+    "aliases": ["Dúo"]
+  },
+  "UrTNPAePxlc": {
+    "name": "Provócame",
+    "artist": "Chayanne",
+    "language": "Español",
+    "genres": ["Pop"]
+  },
+  "CMRZVNJJANg": {
+    "name": "Dejaría todo",
+    "artist": "Chayanne",
+    "language": "Español",
+    "genres": ["Baladas", "Pop"]
+  },
+  "fLDzTeRHl_s": {
+    "name": "Bailando bachata",
+    "artist": "Chayanne",
+    "language": "Español",
+    "genres": ["Bachata"]
+  },
+  "zCWtkQPa6Tk": {
+    "name": "Torero",
+    "artist": "Chayanne",
+    "language": "Español",
+    "genres": ["Pop"]
+  },
+  "18PHZ4XmRy8": {
+    "name": "Loco",
+    "artist": "Andrés Calamaro",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "EmlJJYKUJ8o": {
+    "name": "A puro dolor",
+    "artist": "Son by Four",
+    "language": "Español",
+    "genres": ["Baladas", "Salsa"],
+    "aliases": ["Son by 4"]
+  },
+  "8wwHOMnnOl8": {
+    "name": "Ji ji ji",
+    "artist": "Patricio Rey y sus Redonditos de Ricota",
+    "language": "Español",
+    "genres": ["Rock nacional"],
+    "aliases": ["Los Redondos", "Jijiji", "Indio Solari"]
+  },
+  "vXX-wqVV_MA": {
+    "name": "Ala delta",
+    "artist": "Divididos",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "odU_WTX1VRU": {
+    "name": "Seguir viviendo sin tu amor",
+    "artist": "Luis Alberto Spinetta",
+    "language": "Español",
+    "genres": ["Rock nacional"],
+    "aliases": ["El Flaco"]
+  },
+  "Mg6hPbjF6nw": {
+    "name": "Vive la vida loca",
+    "artist": "Ricky Martin",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["Livin' la Vida Loca"]
+  },
+  "H4Z_KklZqvE": {
+    "name": "Walk Like an Egyptian",
+    "artist": "The Bangles",
+    "language": "Inglés",
+    "genres": ["Pop", "Rock internacional"],
+    "category": "Anime",
+    "aliases": ["JoJo", "JoJo’s Bizarre Adventure", "Stardust Crusaders", "Endings", "Cierre"]
+  },
+  "kKPD3Z9kF3o": {
+    "name": "Gimme More",
+    "artist": "CA7RIEL y Paco Amoroso",
+    "language": "Español",
+    "genres": ["Urbano", "Pop"],
+    "aliases": ["Catriel", "Dúo"]
+  },
+  "ipK84jvjy9w": {
+    "name": "El día del amigo",
+    "artist": "CA7RIEL y Paco Amoroso",
+    "language": "Español",
+    "genres": ["Urbano", "Pop"],
+    "aliases": ["Catriel", "Dúo"]
+  },
+  "NsEBzU0yJUw": {
+    "name": "Baila morena",
+    "artist": "Don Omar",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "kJ9XarD20uk": {
+    "name": "Baila Morena",
+    "artist": "Zucchero",
+    "language": "Italiano",
+    "genres": ["Pop", "Rock internacional"],
+    "aliases": ["Baila Sexy Thing"]
+  },
+  "e57TdetsL0U": {
+    "name": "Dumbai",
+    "artist": "CA7RIEL y Paco Amoroso",
+    "language": "Español",
+    "genres": ["Urbano"],
+    "aliases": ["Catriel", "Dúo"]
+  },
+  "TSglV9ipXkA": {
+    "name": "El único",
+    "artist": "CA7RIEL y Paco Amoroso",
+    "language": "Español",
+    "genres": ["Urbano"],
+    "aliases": ["Catriel", "Dúo"]
+  },
+  "P7uwF7DAzb4": {
+    "name": "Mi deseo / Bad Bitch",
+    "artist": "CA7RIEL y Paco Amoroso",
+    "language": "Español",
+    "genres": ["Urbano"],
+    "aliases": ["Catriel", "Dúo"]
+  },
+  "Cv5OGUxv0vc": {
+    "name": "La vida es un carnaval",
+    "artist": "Celia Cruz",
+    "language": "Español",
+    "genres": ["Salsa"]
+  },
+  "FNQ5iK9dWB8": {
+    "name": "Cuando calienta el sol",
+    "artist": "Luis Miguel",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["El Sol de México"]
+  },
+  "eJlBJCRIzII": {
+    "name": "Mentirosa",
+    "artist": "Ráfaga",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "sOra4JTfsbQ": {
+    "name": "Una ráfaga de amor",
+    "artist": "Ráfaga",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "eVqGfZVaP8g": {
+    "name": "Impostor",
+    "artist": "CA7RIEL y Paco Amoroso",
+    "language": "Español",
+    "genres": ["Urbano", "Pop"],
+    "aliases": ["Catriel", "Dúo"]
+  },
+  "iZhSABCAixE": {
+    "name": "Push It to the Limit",
+    "artist": "Paul Engemann",
+    "language": "Inglés",
+    "genres": ["Pop", "Electrónica"],
+    "aliases": ["Scarface", "Caracortada", "Synthpop"]
+  },
+  "05Y7EjOZWGs": {
+    "name": "Bugambilia",
+    "artist": "Nasa Histoires",
+    "language": "Español",
+    "genres": ["Jazz", "Folklore"],
+    "aliases": ["Swing"]
+  },
+  "NfYUjicDJp0": {
+    "name": "Rose",
+    "artist": "Anna Tsuchiya",
+    "language": "Inglés",
+    "genres": ["J-rock", "Rock internacional"],
+    "category": "Anime",
+    "aliases": ["Nana", "Openings", "OP 1", "Black Stones"]
+  },
+  "prgoLEZTit0": {
+    "name": "Toxic",
+    "artist": "Britney Spears",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "mhR510KyVtw": {
+    "name": "Creep",
+    "artist": "Radiohead",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "D7F9YT0KGLU": {
+    "name": "Grand Blue",
+    "artist": "Shōnan no Kaze",
+    "language": "Japonés",
+    "genres": ["Pop"],
+    "category": "Anime",
+    "aliases": ["Grand Blue Dreaming", "Guranburu", "Openings", "OP 1", "Shonan no Kaze"]
+  },
+  "8RygjKl4oDk": {
+    "name": "Someone Like You",
+    "artist": "Adele",
+    "language": "Inglés",
+    "genres": ["Baladas", "Pop"]
+  },
+  "yXSSnscfPcg": {
+    "name": "Yellow",
+    "artist": "Coldplay",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "0RNs3L3i3_E": {
+    "name": "I Want It That Way",
+    "artist": "Backstreet Boys",
+    "language": "Inglés",
+    "genres": ["Pop", "Baladas"],
+    "aliases": ["BSB"]
+  },
+  "qF1bDi6_vlA": {
+    "name": "Plastic Love",
+    "artist": "Mariya Takeuchi",
+    "language": "Japonés",
+    "genres": ["Pop"],
+    "aliases": ["City pop", "J-pop", "Takeuchi Mariya"]
+  },
+  "0qetQwTM7T0": {
+    "name": "Diamonds",
+    "artist": "Rihanna",
+    "language": "Inglés",
+    "genres": ["Pop", "Baladas"]
+  },
+  "Txi-Iwttouw": {
+    "name": "Golden",
+    "artist": "HUNTR/X",
+    "language": "Inglés",
+    "genres": ["K-pop", "Pop"],
+    "aliases": ["KPop Demon Hunters", "Las guerreras K-pop", "Huntrix", "Coreano"]
+  },
+  "_ndDzAr1EVo": {
+    "name": "Sweet Child O’ Mine",
+    "artist": "Guns N’ Roses",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["GNR", "Hard rock"]
+  },
+  "ISnWC7vbthE": {
+    "name": "Fix You",
+    "artist": "Coldplay",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Baladas"]
+  },
+  "j13w0b8x3Mw": {
+    "name": "Don’t Stop Believin’",
+    "artist": "Journey",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "xy-Ba3Xo0LA": {
+    "name": "Let It Be",
+    "artist": "The Beatles",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Baladas"]
+  },
+  "JD8husilBIM": {
+    "name": "Bad Romance",
+    "artist": "Lady Gaga",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "PGuO3G9S52c": {
+    "name": "Bye Bye Bye",
+    "artist": "*NSYNC",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "A7ZUkTGCVpY": {
+    "name": "Umbrella",
+    "artist": "Rihanna feat. Jay-Z",
+    "language": "Inglés",
+    "genres": ["Pop", "R&B"]
+  },
+  "nRjFavXA8pE": {
+    "name": "Y.M.C.A.",
+    "artist": "Village People",
+    "language": "Inglés",
+    "genres": ["Disco"],
+    "aliases": ["YMCA"]
+  },
+  "tKn4RVS6-P4": {
+    "name": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "SLbhU2doXe4": {
+    "name": "In the End",
+    "artist": "Linkin Park",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Hip hop"],
+    "aliases": ["Nu metal"]
+  },
+  "3d1VCnZZrT0": {
+    "name": "Wonderwall",
+    "artist": "Oasis",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Britpop"]
+  },
+  "VwRd7N-t_MM": {
+    "name": "Gangsta’s Paradise",
+    "artist": "Coolio",
+    "language": "Inglés",
+    "genres": ["Hip hop"],
+    "aliases": ["Rap"]
+  },
+  "fNUcWZBtKuM": {
+    "name": "Under the Bridge",
+    "artist": "Red Hot Chili Peppers",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["RHCP"]
+  },
+  "n7YxC4mnL54": {
+    "name": "Can’t Stop",
+    "artist": "Red Hot Chili Peppers",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Funk"],
+    "aliases": ["RHCP"]
+  },
+  "6TDgsAYz6KY": {
+    "name": "Californication",
+    "artist": "Red Hot Chili Peppers",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["RHCP"]
+  },
+  "AEce22afpbU": {
+    "name": "Under the Bridge",
+    "artist": "Red Hot Chili Peppers",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["RHCP"]
+  },
+  "cKucGt3H3Ek": {
+    "name": "Flyers",
+    "artist": "BRADIO",
+    "language": "Japonés",
+    "genres": ["Funk", "J-rock"],
+    "category": "Anime",
+    "aliases": ["Death Parade", "Openings", "OP 1"]
+  },
+  "xHp96zx1ge0": {
+    "name": "Highway Star",
+    "artist": "Deep Purple",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Hard rock"]
+  },
+  "8Du8yr67YsY": {
+    "name": "Gold",
+    "artist": "Prince",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Pop"]
+  },
+  "4lGDq82yCd4": {
+    "name": "Purple Rain",
+    "artist": "Prince",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Baladas"]
+  },
+  "nEVE1OuPbkQ": {
+    "name": "Basket Case",
+    "artist": "Green Day",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Punk rock"]
+  },
+  "x42oXBL1B8s": {
+    "name": "Firework",
+    "artist": "Katy Perry",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "7IV36ar9sEI": {
+    "name": "I Kissed a Girl",
+    "artist": "Katy Perry",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "pHjpn-BaqIo": {
+    "name": "Take Me Home, Country Roads",
+    "artist": "John Denver",
+    "language": "Inglés",
+    "genres": ["Country"]
+  },
+  "dyafoiJldJY": {
+    "name": "Animal I Have Become",
+    "artist": "Three Days Grace",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Hard rock"]
+  },
+  "dJa-R_Pdyo0": {
+    "name": "Espresso",
+    "artist": "Sabrina Carpenter",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "3hc24MkUdhM": {
+    "name": "Please Please Please",
+    "artist": "Sabrina Carpenter",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "JO9dHGu-ayA": {
+    "name": "Taste",
+    "artist": "Sabrina Carpenter",
+    "language": "Inglés",
+    "genres": ["Pop"]
+  },
+  "EOAILMpVCxk": {
+    "name": "Manchild",
+    "artist": "Sabrina Carpenter",
+    "language": "Inglés",
+    "genres": ["Pop", "Country"]
+  },
+  "i8_8ob40uTo": {
+    "name": "We Are the Champions",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "C2TTXCXUAaI": {
+    "name": "The Show Must Go On",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "G962z-4OL9E": {
+    "name": "Don’t Stop Me Now",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "keoUdoKu8Is": {
+    "name": "Killer Queen",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional"]
+  },
+  "DKTs8sLLdc0": {
+    "name": "Radio Ga Ga",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Pop"]
+  },
+  "u7b3v7055gU": {
+    "name": "Another One Bites the Dust",
+    "artist": "Queen",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Funk"]
+  },
+  "eXqBhDAlVCc": {
+    "name": "Billie Jean",
+    "artist": "Michael Jackson",
+    "language": "Inglés",
+    "genres": ["Pop", "Funk"],
+    "aliases": ["MJ"]
+  },
+  "pvdrN3GJFZo": {
+    "name": "Beat It",
+    "artist": "Michael Jackson",
+    "language": "Inglés",
+    "genres": ["Pop", "Rock internacional"],
+    "aliases": ["MJ"]
+  },
+  "4rfwN3J3-jk": {
+    "name": "Smooth Criminal",
+    "artist": "Michael Jackson",
+    "language": "Inglés",
+    "genres": ["Pop", "Funk"],
+    "aliases": ["MJ"]
+  },
+  "fztTUhjdJLQ": {
+    "name": "Thriller",
+    "artist": "Michael Jackson",
+    "language": "Inglés",
+    "genres": ["Pop", "Funk"],
+    "aliases": ["MJ"]
+  },
+  "SWfD9HPzznk": {
+    "name": "Bad",
+    "artist": "Michael Jackson",
+    "language": "Inglés",
+    "genres": ["Pop", "Funk"],
+    "aliases": ["MJ"]
+  },
+  "k7aQR_2UHL0": {
+    "name": "Hotel California",
+    "artist": "Eagles",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["The Eagles"]
+  },
+  "f7UynCIFz5Y": {
+    "name": "Money for Nothing",
+    "artist": "Dire Straits",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Single edit"]
+  },
+  "BvW4efU0HTQ": {
+    "name": "Colgando en tus manos",
+    "artist": "Carlos Baute y Marta Sánchez",
+    "language": "Español",
+    "genres": ["Pop", "Baladas"],
+    "aliases": ["Dúo"]
+  },
+  "zHFs0FVz_3s": {
+    "name": "Fly Me to the Moon",
+    "artist": "Claire Littley",
+    "language": "Inglés",
+    "genres": ["Jazz"],
+    "category": "Anime",
+    "aliases": ["Neon Genesis Evangelion", "Evangelion", "Endings", "Cierre"]
+  },
+  "O0A37UdJBLM": {
+    "name": "Complication",
+    "artist": "ROOKiEZ is PUNK’D",
+    "language": "Japonés",
+    "genres": ["J-rock", "Rock internacional"],
+    "category": "Anime",
+    "aliases": ["Durarara!!", "DRRR", "Openings", "OP 2"]
+  },
+  "1lNyMlSM7PA": {
+    "name": "No me arrepiento de este amor",
+    "artist": "Gilda",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "eTxro4DcThQ": {
+    "name": "Fuiste",
+    "artist": "Gilda",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "PHnw_IUcNDk": {
+    "name": "Rakata",
+    "artist": "Wisin y Yandel",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "ndaK4jThR_w": {
+    "name": "Sexy movimiento",
+    "artist": "Wisin y Yandel",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "Nqwu_ACHvXM": {
+    "name": "Atrévete-te-te",
+    "artist": "Calle 13",
+    "language": "Español",
+    "genres": ["Reggaetón", "Hip hop"],
+    "aliases": ["Atrevete"]
+  },
+  "QThJlC1W5hQ": {
+    "name": "Despacito",
+    "artist": "Luis Fonsi feat. Daddy Yankee",
+    "language": "Español",
+    "genres": ["Reggaetón", "Pop"]
+  },
+  "QS8WL1UG4EM": {
+    "name": "Cómo te voy a olvidar",
+    "artist": "Los Ángeles Azules",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "1V3DnCbatKE": {
+    "name": "DARE",
+    "artist": "Gorillaz",
+    "language": "Inglés",
+    "genres": ["Electrónica", "Pop"]
+  },
+  "bUcieJ1EZ6Y": {
+    "name": "Clint Eastwood",
+    "artist": "Gorillaz",
+    "language": "Inglés",
+    "genres": ["Hip hop", "Rock internacional"],
+    "aliases": ["Rap"]
+  },
+  "VbkUuIXXyb4": {
+    "name": "Feel Good Inc.",
+    "artist": "Gorillaz",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Hip hop"]
+  },
+  "CRrZlEF7-SU": {
+    "name": "Africa",
+    "artist": "Toto",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Pop"]
+  },
+  "TVmrC4g_uJM": {
+    "name": "Si te agarran las ganas",
+    "artist": "Leo Mattioli",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "tM9fSROm5GE": {
+    "name": "Jurabas tú",
+    "artist": "Los del Fuego",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "tYvbAXkzHus": {
+    "name": "Yo tomo licor",
+    "artist": "Amar Azul",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "b5uluSnTzIU": {
+    "name": "Una cerveza",
+    "artist": "Ráfaga",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "hcaygN-Hrd0": {
+    "name": "La pollera amarilla",
+    "artist": "Gladys la Bomba Tucumana",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "xe8_2BBDUiU": {
+    "name": "El bombón asesino",
+    "artist": "Los Palmeras",
+    "language": "Español",
+    "genres": ["Cumbia"],
+    "aliases": ["Cumbia santafesina"]
+  },
+  "IUbQFv-lPdI": {
+    "name": "Loco un poco",
+    "artist": "Turf",
+    "language": "Español",
+    "genres": ["Rock nacional"]
+  },
+  "PysvsONQSwo": {
+    "name": "Niña",
+    "artist": "Amar Azul",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "_y7GgLnBgqI": {
+    "name": "Te vas",
+    "artist": "Américo",
+    "language": "Español",
+    "genres": ["Cumbia"]
+  },
+  "BRUztKb1QHY": {
+    "name": "Even Flow",
+    "artist": "Pearl Jam",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Grunge"]
+  }
+}

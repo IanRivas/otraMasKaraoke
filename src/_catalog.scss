@@ -15,6 +15,11 @@
     font-size: clamp(.875rem, 1.05vw, .98rem);
     padding: 0 clamp(16px, 1.37vw, 30px);
     height: clamp(40px, 3vw, 48px);
+    &.category[aria-pressed=false] {
+      color: #cfbbff;
+      border-color: #514372;
+      background: #221e39;
+    }
     &[aria-pressed=true] {
       background: #a88bfd;
       border-color: #b197ff;
@@ -242,6 +247,9 @@ article { container-type: inline-size; }
   color: #bfabff;
   font-size: .78rem;
   font-weight: 650;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   &::before {
     display: inline-block;
     content: '';

@@ -8,5 +8,6 @@ dist/
 data/playlist.txt
 data/library.json
 data/*.tmp
+public/catalogo.json.*.tmp
 test-results/
 *.log

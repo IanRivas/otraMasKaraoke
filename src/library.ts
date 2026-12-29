@@ -6,6 +6,7 @@ export interface Song {
   channel?: string;
   artist: string;
   genres: string[];
+  category?: Category;
   aliases: string[];
   language: string;
   art?: number;
@@ -21,6 +22,8 @@ export interface Catalog {
 }
 
 export const genres = ['Rock nacional', 'Pop', 'Cumbia', 'Cuarteto', 'Reggaetón', 'Baladas', 'Folklore', 'Rock internacional'];
+export const categories = ['Anime', 'Juegos'] as const;
+export type Category = typeof categories[number];
 export const unknown = 'Sin clasificar';
 
 export function normalize(text: string): string {
@@ -28,10 +31,11 @@ export function normalize(text: string): string {
 }
 
 export function indexSong(song: Song) {
-  const text = normalize([song.name, song.artist, song.title, ...song.aliases].join(' '));
+  const text = normalize([song.name, song.artist, song.title, ...song.aliases, song.category, ...song.genres].join(' '));
+  const genres = song.genres.length ? song.genres : [unknown];
   return {
     ...song, text, joined: text.replaceAll(' ', ''),
-    genres: song.genres.length ? song.genres : [unknown],
+    genres, classification: [song.category, ...genres].filter(Boolean).join(' · '),
     language: song.language || unknown,
     time: timeLabel(song.duration),
     position: song.art == null ? '' : (song.art % 4) * 100 / 3 + '% ' + Math.floor(song.art / 4) * 25 + '%'
