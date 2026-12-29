@@ -870,5 +870,100 @@
     "language": "Inglés",
     "genres": ["Rock internacional"],
     "aliases": ["Grunge"]
+  },
+  "IsZ-IjLiTHM": {
+    "name": "Saturno",
+    "artist": "Pablo Alborán",
+    "language": "Español",
+    "genres": ["Baladas", "Pop"]
+  },
+  "jdB2z8yi0aM": {
+    "name": "Herederos",
+    "artist": "David Bisbal",
+    "language": "Español",
+    "genres": ["Baladas", "Pop"],
+    "aliases": ["Herederos de una venganza"]
+  },
+  "GSovmK3pVOA": {
+    "name": "Me enamora",
+    "artist": "Juanes",
+    "language": "Español",
+    "genres": ["Pop", "Rock latino"]
+  },
+  "BUUT2W7Itj0": {
+    "name": "La camisa negra",
+    "artist": "Juanes",
+    "language": "Español",
+    "genres": ["Pop", "Rock latino"]
+  },
+  "QZ_m1Fh81yI": {
+    "name": "Azul",
+    "artist": "Cristian Castro",
+    "language": "Español",
+    "genres": ["Pop", "Rock latino"]
+  },
+  "3n5VeChcuMs": {
+    "name": "Caraluna",
+    "artist": "Bacilos",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["Cara luna", "Pop latino"]
+  },
+  "NSeMjxBcXY4": {
+    "name": "Sin documentos",
+    "artist": "Los Rodríguez",
+    "language": "Español",
+    "genres": ["Rock nacional", "Rock latino"],
+    "aliases": ["Andrés Calamaro", "Ariel Rot"]
+  },
+  "xeJM5zTUgjU": {
+    "name": "COLORS",
+    "artist": "FLOW",
+    "language": "Japonés",
+    "genres": ["J-rock", "Rock internacional"],
+    "category": "Anime",
+    "aliases": ["Code Geass", "Lelouch of the Rebellion", "Openings", "OP 1"]
+  },
+  "s-dMoiDQ_II": {
+    "name": "Back in Black",
+    "artist": "AC/DC",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["ACDC", "Hard rock"]
+  },
+  "NdbQqUjBPsQ": {
+    "name": "Pronta entrega",
+    "artist": "Virus",
+    "language": "Español",
+    "genres": ["Rock nacional", "Pop"],
+    "aliases": ["New wave", "Federico Moura"]
+  },
+  "-tgm1x3yRe0": {
+    "name": "Una luna de miel en la mano",
+    "artist": "Virus",
+    "language": "Español",
+    "genres": ["Rock nacional", "Pop"],
+    "aliases": ["New wave", "Federico Moura"]
+  },
+  "PdORrYKRU-A": {
+    "name": "Vuela, vuela",
+    "artist": "Magneto",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["Voyage Voyage"]
+  },
+  "rqH1uZnN_8o": {
+    "name": "Soy un cacahuate",
+    "artist": "Bob Esponja",
+    "language": "Español",
+    "genres": ["Rock internacional"],
+    "aliases": ["SpongeBob", "Goofy Goober Rock", "Soy un cacahuete", "I Wanna Rock", "Twisted Sister"]
+  },
+  "8IhuxuCYLOw": {
+    "name": "Sweet Victory",
+    "artist": "David Glen Eisley y Bob Kulick",
+    "language": "Inglés",
+    "genres": ["Rock internacional"],
+    "aliases": ["Bob Esponja", "SpongeBob", "Band Geeks", "Hard rock"]
   }
 }
