@@ -29,11 +29,11 @@ export async function preview() {
 if (import.meta.main) {
   const { browser, url, close } = await preview();
   try {
-    for (const [width,height,hash] of [[390,844,''],[1920,1080,'#/tv'],[1366,900,'']]) {
+    for (const [width,height] of [[390,844],[1920,1080],[1366,900]]) {
       const page = await browser.newPage({ viewport: { width, height } });
       page.on('pageerror', error => console.log(error.message));
       page.on('console', msg => { if (msg.type() === 'error') console.log(msg.text()); });
-      await page.goto(url + '/' + hash);
+      await page.goto(url + '/');
       await page.waitForSelector('article',{timeout:5000});
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState('networkidle');

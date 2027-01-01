@@ -36,8 +36,8 @@ dialog {
     display: flex;
     margin-top: 24px;
     gap: 10px;
-    button { height: 48px; border-radius: 12px; font-size: .94rem; }
-    .primary { padding:0 12px; flex:1; }
+    button, a { height: 48px; border-radius: 12px; font-size: .94rem; }
+    .primary { padding:0 12px; flex:1; white-space:normal; text-align:center; }
   }
 }
 .detail-title { font-weight: 700; color: var(--violet); }

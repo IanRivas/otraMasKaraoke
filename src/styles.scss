@@ -50,7 +50,6 @@ button, .control, .primary {
 button:disabled { opacity: .6; cursor: default; }
 om-icon { display: inline-flex; flex-shrink: 0; width: 20px; height: 20px; vertical-align: middle; }
 .wrap { width: min(1690px, 100% - 2 * var(--gutter)); margin-inline: auto; }
-.short { display: none; }
 .control {
   background: #17192b;
   border: 1px solid var(--line);
@@ -77,8 +76,8 @@ header {
 }
 .top {
   min-height: 80px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 .brand {
@@ -90,34 +89,7 @@ header {
   letter-spacing: -.055em;
   img { transform: rotate(-2deg); }
 }
-nav {
-  align-self: stretch;
-  display: flex;
-  gap: 37px;
-  color: #b6b6cc;
-  a {
-    display: flex;
-    position: relative;
-    align-items: center;
-    gap: 10px;
-    font-weight: 650;
-    padding-inline: 5px;
-    &[aria-current] {
-      color: #c0a6ff;
-      &::after {
-        content: '';
-        height: 3px;
-        background: #af8cff;
-        border-radius: 5px;
-        position: absolute;
-        inset: auto 0 -1px;
-        box-shadow: 0 -2px 15px #ac75ff70;
-      }
-    }
-  }
-}
 .share {
-  justify-self: end;
   height: 43px;
   font-weight: 650;
   background: #1a192f;
@@ -193,7 +165,6 @@ nav {
   }
 }
 @media (hover:hover) {
-  nav a:hover { color: white; }
   .control:hover, .chips button:hover { border-color: #786199; background-color: #28243f; }
   .primary:not(:disabled):hover { filter: brightness(1.12); box-shadow: 0 4px 25px #ff526945; }
 }
@@ -206,27 +177,17 @@ nav {
 @media (max-width:900px) {
   :root { --gutter: 24px; }
   .top { min-height: 68px; }
-  .share { width: 43px; padding: 0; span { display: none; } }
-  nav { gap: 20px; }
   .wave { width: 30%; top: -15%; }
 }
 @media (max-width:700px) {
   :root { --gutter: 16px; }
-  .long { display: none; }
-  .short { display: inline; }
-  .top { display: flex; justify-content: space-between; min-height: 62px; }
+  .top { min-height: 62px; }
   .brand {
     gap: 4px;
     font-size: 1.34rem;
     img { width: 31px; height: 31px; }
   }
-  nav {
-    gap: 16px;
-    font-size: .86rem;
-    a { gap: 6px; padding: 0; }
-    om-icon { width: 17px; height: 17px; }
-  }
-  .share { width: 37px; height: 37px; }
+  .share { height: 37px; padding-inline: 12px; font-size: .82rem; gap: 7px; }
   .intro {
     padding: 25px 0 19px;
     h1 { font-size: clamp(1.65rem, 7.6vw, 2.25rem); margin-bottom: 19px; }
@@ -250,8 +211,6 @@ nav {
 }
 @media (max-width:369px) {
   :root { --gutter: 12px; }
-  nav { gap: 10px; }
-  nav a:first-child om-icon { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }

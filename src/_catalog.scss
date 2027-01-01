@@ -130,6 +130,9 @@ article {
 }
 .track {
   display: grid;
+  align-items: center;
+  font-weight: 600;
+  white-space: nowrap;
   gap: 0;
   width: 100%;
   grid-template-columns: minmax(0,1fr);
@@ -293,6 +296,8 @@ article { container-type: inline-size; }
     border: none;
   }
   .cover { border-radius: 9px; }
+  .play { width: 36px; height: 36px; }
+  .time { right: 4px; bottom: 4px; padding: 2px 4px; font-size: .75rem; }
   .description {
     display: grid;
     grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);
@@ -340,7 +345,7 @@ footer {
   .filters om-icon, article om-icon { width: 21px; height: 21px; }
   .description { padding: 17px 50px 18px 19px; }
   .toolbar { margin-bottom: 23px; }
-  .tv .code { font-size: 1.32rem; }
+  .code { font-size: 1.32rem; }
 }
 @media (max-width:1120px) {
   .tracks:not(.rows) { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -382,6 +387,7 @@ footer {
   .tracks:not(.rows) {
     article { border-radius:12px; }
     .cover { border-radius:11px 11px 0 0; }
+    .play { width:34px; height:34px; }
     .code { top:6px; left:6px; font-size:.9rem; padding:1px 6px; border-radius:7px; }
     .favorite { width:30px; height:30px; top:4px; right:4px; }
     .copy { top:auto; bottom:4px; right:4px; width:32px; height:32px; }
@@ -404,6 +410,8 @@ footer {
     }
     .code { font-size:.97rem; justify-content:start; gap:0; letter-spacing:0; }
     .cover { aspect-ratio:1.16; }
+    .play { width:28px; height:28px; top:5px; }
+    .play om-icon { width:16px; height:16px; }
     .art { width:162%; height:auto; min-height:0; }
     .time { bottom:3px; right:3px; padding:1px 4px; font-size:.64rem; border-radius:4px; }
     .description { padding:0 0 0 11px; gap:2px; }
@@ -419,8 +427,10 @@ footer {
   footer { padding:24px 0; font-size:.79rem; gap:4px; }
 }
 @media (max-width:370px) {
+  .tracks:not(.rows) .play { width:28px; height:28px; top:31px; }
   .rows {
     .track { grid-template-columns: var(--number-width) 54px minmax(0,1fr); padding-right:66px; }
+    .cover { aspect-ratio:1; }
     .description { padding-left:8px; }
     .source { margin-left:calc(var(--number-width) + 62px); }
   }

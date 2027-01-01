@@ -1,7 +1,6 @@
-import { Component, computed, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, OnDestroy, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Catalog, categories, Category, genres, indexSong, search, songText, Track } from './library';
+import { Catalog, categories, Category, genres, indexSong, search, Track } from './library';
 import { Icon } from './icon';
 import { PlayerView } from './player';
 
@@ -14,13 +13,12 @@ function favorites(): Set<string> {
 }
 
 @Component({
-  selector: 'om-library',
-  imports: [Icon, PlayerView, RouterLink, NgTemplateOutlet],
+  selector: 'om-app',
+  imports: [Icon, PlayerView, NgTemplateOutlet],
   templateUrl: './app.html',
   host: { '(window:keydown)': 'shortcut($event)', '(window:resize)': 'resize()' }
 })
 export class LibraryView implements OnDestroy {
-  readonly tv = !!inject(ActivatedRoute).snapshot.data['tv'];
   readonly catalog = signal<Catalog | null>(null);
   readonly error = signal(false);
   readonly updated = computed(() => {
@@ -52,7 +50,7 @@ export class LibraryView implements OnDestroy {
   });
   readonly filterSummary = computed(() => [this.category(), this.genre(), this.language(), this.onlyFavorites() ? 'Favoritos' : ''].filter(Boolean).join(' · '));
   readonly hasFilters = computed(() => !!(this.query() || this.filterSummary()));
-  readonly list = signal(!this.tv && window.matchMedia('(max-width: 700px)').matches);
+  readonly list = signal(false);
   readonly selection = signal<Track | null>(null);
   readonly playing = signal(false);
   readonly suggested = signal(false);
@@ -144,7 +142,7 @@ export class LibraryView implements OnDestroy {
     this.manual.set('');
     this.selection.set(track);
     this.suggested.set(suggest);
-    this.playing.set(!suggest && this.tv && !this.catalog()?.demo);
+    this.playing.set(!suggest && !this.catalog()?.demo);
     this.open();
   }
 
@@ -178,11 +176,11 @@ export class LibraryView implements OnDestroy {
     window.scrollTo(0, 0);
   }
 
-  async copy(song?: Track) {
-    const text = song ? songText(song) : new URL('#/catalogo', document.baseURI).href;
+  async copy(videoUrl?: string) {
+    const text = videoUrl ?? document.baseURI;
     try {
       await navigator.clipboard.writeText(text);
-      this.notify(song ? 'Canción copiada' : 'Link del catálogo copiado');
+      this.notify(videoUrl ? 'Enlace de YouTube copiado' : 'Link copiado');
     } catch {
       this.manual.set(text);
       this.open();

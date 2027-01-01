@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { indexSong, search, songText, timeLabel } from '../src/library.ts';
+import { indexSong, search, timeLabel } from '../src/library.ts';
 const tracks = [
   {code:'001', name:'Ruta 42',title:'Título original', aliases:['En la brújula']},
   {code:'042', name:'Amaneció', artist:'Maia & Sol', aliases:['R.O.S.A.']},
@@ -18,9 +18,12 @@ test('busca por palabras, tildes, alias y títulos originales sin depender del o
   for(const q of ['BRUJULA', 'orig titulo', 'ruta-42']) assert.equal(search(tracks,q)[0].code,'001');
   assert.equal(search(tracks,'sin resultados').length,0);
   assert.deepEqual(tracks[0].genres,['Sin clasificar']);
-  assert.equal(songText(tracks[0]),'#001 · Ruta 42');
-  assert.equal(songText(tracks[1]),'#042 · Amaneció · Maia & Sol');
   assert.equal(timeLabel(3631),'1:00:31');
+});
+
+test('el enlace de YouTube usa solo el ID del video aunque no permita inserción',()=>{
+  const song = indexSong({...tracks[1], id:'Fake_42-abc', embeddable:false});
+  assert.equal(song.videoUrl,'https://www.youtube.com/watch?v=Fake_42-abc');
 });
 
 test('combina la categoría con el género, los alias de una serie y el código',()=>{

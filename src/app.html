@@ -1,14 +1,10 @@
 <header>
   <div class="wrap top">
-    <a class="brand" routerLink="/catalogo" aria-label="Otra Más, inicio">
+    <a class="brand" href="./" aria-label="Otra Más, inicio">
       <img src="marca.svg" width="43" height="43" alt="">Otra Más
     </a>
-    <nav aria-label="Vistas">
-      <a routerLink="/catalogo" [attr.aria-current]="!tv ? 'page' : null"><om-icon name="catalog"/>Catálogo</a>
-      <a routerLink="/tv" [attr.aria-current]="tv ? 'page' : null"><om-icon name="tv"/><span class="long">Modo TV</span><span class="short">TV</span></a>
-    </nav>
     <button class="control share" aria-label="Copiar link para compartir" title="Copiar link para compartir" (click)="copy()">
-      <om-icon name="link"/><span>Compartir catálogo</span>
+      <om-icon name="link"/><span>Compartir</span>
     </button>
   </div>
 </header>
@@ -94,15 +90,15 @@
       } @else if (!catalog()) {
         <p class="state" role="status">Cargando canciones…</p>
       } @else {
-        <div class="tracks" [class.rows]="list()" [class.tv]="tv">
+        <div class="tracks" [class.rows]="list()">
           @for (song of filtered(); track song.id) {
             <article [attr.data-code]="song.code" [style.--digits]="song.code.length">
-              <button class="track" (click)="choose(song)" [attr.aria-label]="(tv && !catalog()?.demo ? 'Reproducir ' : 'Ver ') + song.code + ' ' + song.name">
+              <ng-template #trackContent>
                 <span class="code"><span>#</span>{{ song.code }}</span>
                 <span class="cover">
                   <ng-container *ngTemplateOutlet="art; context: { $implicit:song }"/>
                   @if (song.time) { <span class="time">{{ song.time }}</span> }
-                  @if (tv && !catalog()?.demo) {
+                  @if (!catalog()?.demo) {
                     <span class="play"><om-icon [class.play-icon]="song.embeddable" [name]="song.embeddable ? 'play' : 'external'"/></span>
                   }
                 </span>
@@ -111,9 +107,19 @@
                   @if (song.artist) { <span class="artist">{{ song.artist }}</span> }
                   <span class="genre" [title]="song.classification" [attr.data-genre]="song.genres[0]">{{ song.classification }}</span>
                 </span>
-              </button>
+              </ng-template>
+              @if (catalog()?.demo || song.embeddable) {
+                <button class="track" (click)="choose(song)" [attr.aria-label]="(catalog()?.demo ? 'Ver ' : 'Reproducir ') + song.code + ' ' + song.name">
+                  <ng-container *ngTemplateOutlet="trackContent"/>
+                </button>
+              } @else {
+                <a class="track" [href]="song.videoUrl" target="_blank" rel="noopener" title="Abrir en YouTube en una pestaña nueva"
+                  [attr.aria-label]="'Abrir en YouTube ' + song.code + ' ' + song.name + ' en una pestaña nueva'">
+                  <ng-container *ngTemplateOutlet="trackContent"/>
+                </a>
+              }
               @if (!catalog()?.demo) {
-                <a class="source" [href]="'https://www.youtube.com/watch?v=' + song.id" target="_blank" rel="noopener"
+                <a class="source" [href]="song.videoUrl" target="_blank" rel="noopener"
                   [title]="song.title + ' · ' + song.channel + ' · YouTube'">
                   <span>YouTube · {{ song.channel }}</span>
                   @if (song.title !== song.name) { <span>{{ song.title }}</span> }
@@ -122,7 +128,10 @@
               <button class="favorite" [attr.aria-pressed]="favorites().has(song.id)"
                 [attr.aria-label]="(favorites().has(song.id) ? 'Quitar de favoritos ' : 'Agregar a favoritos ') + song.name"
                 (click)="toggleFavorite(song)"><om-icon name="heart"/></button>
-              <button class="copy" (click)="copy(song)" [attr.aria-label]="'Copiar ' + song.name" title="Copiar canción"><om-icon name="copy"/></button>
+              @if (!catalog()?.demo) {
+                <button class="copy" (click)="copy(song.videoUrl)" [attr.aria-label]="'Copiar enlace de YouTube de ' + song.name"
+                  title="Copiar enlace de YouTube"><om-icon name="copy"/></button>
+              }
             </article>
           } @empty {
             <div class="state" role="status">
@@ -153,12 +162,12 @@
   </div>
 </main>
 
-<ng-template #art let-song>
+<ng-template #art let-song let-detail="detail">
   @if (song.art != null) {
     <span class="art" style="background-image:url('portadas.jpg')" [style.background-position]="song.position"></span>
   } @else if (song.thumbnail) {
     <img [src]="song.thumbnail" alt="" loading="lazy" (error)="$any($event.target).hidden = true">
-  } @else if (!tv || suggested()) {
+  } @else if (detail || catalog()?.demo) {
     <om-icon name="note"/>
   }
 </ng-template>
@@ -173,9 +182,9 @@
       @if (manual()) {
         <h2>Copiá a mano</h2>
         <p>Tu navegador no permitió copiar automáticamente.</p>
-        <input readonly [value]="manual()" aria-label="Texto para copiar" (click)="$any($event.target).select()">
+        <input readonly [value]="manual()" aria-label="Enlace para copiar" (click)="$any($event.target).select()">
       } @else if (selection(); as song) {
-        <div class="cover"><ng-container *ngTemplateOutlet="art; context: { $implicit:song }"/></div>
+        <div class="cover"><ng-container *ngTemplateOutlet="art; context: { $implicit:song, detail:true }"/></div>
         <div class="detail-title">{{ suggested() ? 'Te sugerimos' : 'Canción' }} #{{ song.code }}</div>
         <h2>{{ song.name }}</h2>
         @if (song.artist) { <strong>{{ song.artist }}</strong> }
@@ -183,16 +192,20 @@
         @if (catalog()?.demo) {
           <p>Demo · Esta canción es ficticia y no tiene video.</p>
         } @else {
-          <a class="original" [href]="'https://www.youtube.com/watch?v=' + song.id" target="_blank" rel="noopener">{{ song.title }} · {{ song.channel }} · YouTube <om-icon name="external"/></a>
+          <a class="original" [href]="song.videoUrl" target="_blank" rel="noopener">{{ song.title }} · {{ song.channel }} · YouTube <om-icon name="external"/></a>
         }
-        <div class="actions">
-          @if (suggested()) { <button class="control" (click)="surprise()"><om-icon name="shuffle"/>Otra</button> }
-          @if (tv && !catalog()?.demo) {
-            <button class="primary" (click)="playing.set(true)"><om-icon name="play"/>Reproducir</button>
-          } @else {
-            <button class="primary" (click)="copy(song)"><om-icon name="copy"/>Copiar canción</button>
-          }
-        </div>
+        @if (suggested() || !catalog()?.demo) {
+          <div class="actions">
+            @if (suggested()) { <button class="control" (click)="surprise()"><om-icon name="shuffle"/>Otra</button> }
+            @if (!catalog()?.demo) {
+              @if (song.embeddable) {
+                <button class="primary" (click)="playing.set(true)"><om-icon name="play"/>Reproducir</button>
+              } @else {
+                <a class="primary" [href]="song.videoUrl" target="_blank" rel="noopener"><om-icon name="external"/>Abrir en YouTube</a>
+              }
+            }
+          </div>
+        }
       }
     </div>
   }

@@ -35,6 +35,7 @@ export function indexSong(song: Song) {
   const genres = song.genres.length ? song.genres : [unknown];
   return {
     ...song, text, joined: text.replaceAll(' ', ''),
+    videoUrl: 'https://www.youtube.com/watch?v=' + song.id,
     genres, classification: [song.category, ...genres].filter(Boolean).join(' · '),
     language: song.language || unknown,
     time: timeLabel(song.duration),
@@ -64,8 +65,4 @@ export function timeLabel(t?: number): string {
   const two = (n: number) => String(n).padStart(2, '0');
   const minutes = Math.floor(t / 60);
   return (minutes >= 60 ? Math.floor(minutes / 60) + ':' + two(minutes % 60) : minutes) + ':' + two(t % 60);
-}
-
-export function songText(s: Song): string {
-  return ['#' + s.code, s.name, s.artist].filter(Boolean).join(' · ');
 }

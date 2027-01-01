@@ -1,13 +1,8 @@
 # Otra Más
 
-Karaoke en español rioplatense para una PC conectada a la tele y un catálogo para compartir por WhatsApp. El sitio es estático. Cada navegador maneja sus propios favoritos, filtros y reproducción. Podés apagar la PC y el catálogo publicado sigue disponible. Los videos y sus miniaturas necesitan internet.
+Karaoke en español rioplatense para la tele, la PC y el celular. La página de inicio permite buscar y reproducir canciones. Cada navegador maneja sus propios favoritos, filtros y reproducción. El sitio es estático y sigue disponible aunque apagues la PC. Los videos y sus miniaturas necesitan internet.
 
-| Para quién | Enlace de ejemplo después de publicar |
-| --- | --- |
-| Amigos | `https://tu-sitio.netlify.app/#/catalogo` |
-| PC conectada a la TV | `https://tu-sitio.netlify.app/#/tv` |
-
-Reemplazá `tu-sitio` por el nombre de tu sitio. Las dos vistas son públicas. Si alguien abre TV en su celular, solo controla ese celular.
+Compartí `https://tu-sitio.netlify.app/` por WhatsApp. Reemplazá `tu-sitio` por el nombre de tu sitio. Los enlaces anteriores terminados en `#/tv` o `#/catalogo` siguen funcionando y la app quita esa parte de la dirección al abrirlos.
 
 ## 1. Probar en Windows PowerShell
 
@@ -27,7 +22,7 @@ Si NVM indica que no hay versión activa, ejecutá `nvm list` y activá una vers
 $env:Path = "$env:LOCALAPPDATA\Author Software\nvm\installs\v24.22.3;$env:Path"
 ```
 
-Abrí el [catálogo local](http://localhost:4200/#/catalogo) o [modo TV local](http://localhost:4200/#/tv). Usá Ctrl+C para detener la vista previa. Los enlaces locales solo sirven en tu PC.
+Abrí [Otra Más en tu PC](http://localhost:4200/). Usá Ctrl+C para detener la vista previa. El enlace local solo sirve en tu PC.
 
 Para las pruebas de reproducción usá `localhost`. En esta PC algunos videos devolvieron el error 150 al abrir la app desde `127.0.0.1` y cargaron desde `localhost`. Los favoritos se guardan por separado para cada dirección.
 
@@ -65,7 +60,7 @@ El importador local consulta [playlistItems.list](https://developers.google.com/
 
 ## 3. Cargar artistas, idiomas, géneros, categorías y alias
 
-**Anime** y **Juegos** son categorías independientes del género musical. En el catálogo y en modo TV, tocá una para ver los géneros disponibles en esa selección. Podés combinarla con un género, idioma, favoritos o una búsqueda como `Persona 5` o `opening`. **Todos** quita la categoría y el género. **Limpiar filtros** restablece todo.
+**Anime** y **Juegos** son categorías independientes del género musical. Tocá una para ver los géneros disponibles en esa selección. Podés combinarla con un género, idioma, favoritos o una búsqueda como `Persona 5` o `opening`. **Todos** quita la categoría y el género. **Limpiar filtros** restablece todo.
 
 Para clasificar varias canciones juntas, ejecutá lo siguiente.
 
@@ -102,7 +97,7 @@ El archivo que tiene que llegar a Git es **`public/catalogo.json`**. Contiene lo
 
 El [archivo de configuración de Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/) de este proyecto es [netlify.toml](netlify.toml). Ejecuta `npm run build:deploy` desde la raíz y publica `dist/otra-mas/browser`. Angular copia el JSON sin modificarlo y la verificación compara los archivos byte por byte. Si falta el catálogo, está dañado o es una demo, el deploy falla. En Netlify no configures la clave, la URL de la playlist ni un comando de importación.
 
-La primera vez, incluí en el commit la configuración, los scripts, el código de las vistas, las etiquetas y el JSON público. Después, para actualizar el mismo sitio, hacé lo siguiente en la PC que conserva `data/library.json`.
+La primera vez, incluí en el commit la configuración, los scripts, el código de la app, las etiquetas y el JSON público. Después, para actualizar el mismo sitio, hacé lo siguiente en la PC que conserva `data/library.json`.
 
 1. Si agregaste videos en YouTube, ejecutá `npm.cmd run actualizar`. Si solo editaste etiquetas, ejecutá `npm.cmd run build`. Ambos dejan actualizado `public/catalogo.json`. Para preparar solo el JSON desde la biblioteca local, sin llamar a YouTube, también podés usar `node tools/prepare.mjs`.
 2. Verificá los cambios con `git status --short` y subí el catálogo y las etiquetas a la rama que usa Netlify. Este ejemplo usa `main`.
@@ -113,7 +108,7 @@ git commit -m "Actualizar el catálogo de karaoke"
 git push origin main
 ```
 
-3. Cuando termine el deploy, abrí `https://tu-sitio.netlify.app/catalogo.json` y verificá `"demo":false` y la fecha `updatedAt`. Recargá la vista TV y el catálogo. El enlace que compartís sigue siendo el mismo.
+3. Cuando termine el deploy, abrí `https://tu-sitio.netlify.app/catalogo.json` y verificá `"demo":false` y la fecha `updatedAt`. Recargá la app. El enlace que compartís sigue siendo el mismo.
 
 ### Publicación manual
 
@@ -139,7 +134,7 @@ Get-Content -Raw -Encoding UTF8 .\dist\otra-mas\browser\catalogo.json |
 - **Carpeta exacta para subir** — `C:\Develop\Karaoke\dist\otra-mas\browser`. Dentro están `index.html`, `catalogo.json`, `_headers` y los recursos estáticos. Subí solo esa carpeta. No hace falta configurar variables de entorno en Netlify.
 - **Primera publicación** — Arrastrá `browser` a [Netlify Drop](https://app.netlify.com/drop) y guardá el nombre del sitio. Elegí un nombre definitivo antes de compartirlo.
 - **Actualizaciones** — Abrí el mismo proyecto en Netlify, entrá en **Deploys** y arrastrá la nueva carpeta `browser` a la zona de carga manual. Mantené el nombre del sitio y el dominio. [Guía de publicación manual](https://docs.netlify.com/deploy/create-deploys/).
-- **Compartir** — Abrí la dirección publicada y usá **Compartir catálogo**. El botón copia la URL absoluta terminada en `#/catalogo` sin parámetros ni filtros. Si falla el portapapeles, seleccioná el texto que aparece y copialo a mano.
+- **Compartir** — Abrí la dirección publicada y tocá **Compartir**. El botón copia el enlace al inicio sin parámetros ni filtros. Si falla el portapapeles, seleccioná el texto que aparece y copialo a mano.
 - **Actualización del catálogo** — Cada cambio en YouTube requiere `npm.cmd run actualizar` y otra publicación en el mismo sitio. Para cambios solo de etiquetas alcanza con compilar y volver a publicar. El archivo [`_headers`](public/_headers) pide revalidar `catalogo.json` al recargar. Quienes ya tienen la página abierta deben recargarla.
 
 ### Renovar o eliminar antes de 30 días
@@ -148,14 +143,17 @@ Programá una revisión, por ejemplo cada 25 días desde la fecha de importació
 
 ## 5. Cantar y probar
 
-En la PC abrí `#/tv`. Escribí `42`, `042` o `#042`, confirmá el nombre y hacé clic en la miniatura o el título. La tecla `/` enfoca y selecciona la búsqueda desde fuera de los campos y del iframe. **Sorprendeme** propone un tema de los resultados sin reproducirlo. El corazón guarda un favorito en el navegador actual. El botón de copiar arma un texto para mandar por WhatsApp.
+Las canciones aparecen en cuadrícula. Podés elegir **Ver lista**. En ambas presentaciones, escribí `42`, `042` o `#042`, confirmá el nombre y tocá la miniatura o el título. La tecla `/` enfoca y selecciona la búsqueda desde fuera de los campos y del iframe. **Sorprendeme** propone un tema de los resultados sin reproducirlo. El corazón guarda un favorito en el navegador actual.
 
-Con un tema real se abre un único video en el [reproductor oficial de YouTube](https://developers.google.com/youtube/iframe_api_reference). Usá sus controles para iniciar o pasar a pantalla completa. Si la inserción está bloqueada, usá **Abrir en YouTube** y volvé al catálogo manualmente. Cuando termina un video incrustado, la app recupera la vista anterior sin adelantar a otro tema. Podés salir antes con **Volver al catálogo**.
+En cada canción, **Copiar enlace de YouTube** copia la URL del video para compartirla por WhatsApp. Si el navegador bloquea el portapapeles, la app muestra el enlace para copiarlo a mano. Las canciones ficticias de la demo carecen de video y omiten este botón.
+
+Las canciones con el ícono de enlace externo tienen la inserción deshabilitada y abren el video directamente en una pestaña nueva de YouTube. La búsqueda y los filtros quedan en la pestaña del karaoke. Si **Sorprendeme** te sugiere una de estas canciones, tocá **Abrir en YouTube**.
+
+Las canciones con el ícono de reproducción abren el [reproductor oficial de YouTube](https://developers.google.com/youtube/iframe_api_reference) dentro de la app. Usá sus controles para iniciar o pasar a pantalla completa. Cuando termina el video, la app recupera la vista anterior sin adelantar a otro tema. Podés salir antes con **Volver a las canciones**.
 
 ### Si un video no carga
 
-- **Inserción deshabilitada** — La importación detectó que ese video solo se puede abrir en YouTube.
-- **Error 101 o 150** — YouTube rechazó la reproducción integrada. En la PC, verificá que estés en [modo TV con localhost](http://localhost:4200/#/tv). Si persiste, usá **Abrir en YouTube** o elegí otra versión del tema que permita inserción. El [dato de inserción del catálogo](https://developers.google.com/youtube/v3/docs/videos#status.embeddable) no garantiza la reproducción en todos los sitios.
+- **Error 101 o 150** — YouTube rechazó la reproducción integrada. Para probar en la PC, abrí [el karaoke en localhost](http://localhost:4200/). Si persiste, usá **Abrir en YouTube** o elegí otra versión del tema que permita inserción. El [dato de inserción del catálogo](https://developers.google.com/youtube/v3/docs/videos#status.embeddable) no garantiza la reproducción en todos los sitios.
 - **Error 153** — YouTube no pudo identificar el origen. Usá la dirección HTTP local o la dirección HTTPS publicada y revisá si una extensión de privacidad bloquea el encabezado `Referer`.
 
 La clave de la API solo se usa para importar. Cambiarla no modifica los [permisos del reproductor](https://developers.google.com/youtube/iframe_api_reference#onError).
@@ -173,4 +171,4 @@ node tests/preview.mjs
 
 Para usar Edge en las pruebas, definí `$env:BROWSER_CHANNEL = "msedge"` antes de ejecutarlas. Los tests de Node simulan la API y cubren 123 entradas, paginación, duplicados, segunda página fallida, numeración por encima de 999, etiquetas, importación por consola y búsqueda. Playwright usa dos contextos separados en Chrome, una API de reproducción simulada y un servidor local de archivos para las pruebas. La vista previa guarda capturas de la compilación en `test-results`. Estas pruebas no consumen cuota ni reproducen videos reales.
 
-Para comprobar la integración real, importá una lista propia y abrí la vista TV desde la vista previa HTTP o el sitio HTTPS. Elegí un tema con inserción habilitada, probá pantalla completa y dejalo llegar al final. Confirmá que volvés al mismo resultado. Si un video no permite inserción, verificá su enlace externo. Si el reproductor muestra un error de identificación, revisá que el navegador permita enviar el origen HTTP al reproductor y que no se haya abierto el archivo con `file://`.
+Para comprobar la integración real, importá una lista propia y abrí el karaoke desde la vista previa HTTP o el sitio HTTPS. Elegí un tema con inserción habilitada, probá pantalla completa y dejalo llegar al final. Confirmá que volvés al mismo resultado. Si un video no permite inserción, verificá su enlace externo. Si el reproductor muestra un error de identificación, revisá que el navegador permita enviar el origen HTTP al reproductor y que no se haya abierto el archivo con `file://`.

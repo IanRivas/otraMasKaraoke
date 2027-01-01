@@ -47,12 +47,14 @@ const iframeAPI = `
 const { browser, url, close } = await preview();
 async function checkVideoTab(page, link, id) {
   const source = page.url();
+  const dialogOpen = await page.locator('dialog').isVisible();
   const [tab] = await Promise.all([page.waitForEvent('popup'),link.click()]);
   try {
     await tab.waitForLoadState('domcontentloaded');
     assert.equal(tab.url(),'https://www.youtube.com/watch?v=' + id);
+    assert.equal(await tab.evaluate(()=>window.opener === null),true);
     assert.equal(page.url(),source);
-    assert.ok(await page.locator('dialog').isVisible());
+    assert.equal(await page.locator('dialog').isVisible(),dialogOpen);
   } finally {
     await tab.close();
   }
@@ -110,10 +112,14 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     await noOverflow(page);
   };
-  await Promise.all([open(phone,'/?privado=uno'),open(tv,'/#/tv')]);
-  assert.match(phone.url(),/#\/catalogo$/);
-  assert.equal(await phone.locator('.tracks.rows').count(),1);
-  assert.equal(await tv.locator('.tracks.tv:not(.rows)').count(),1);
+  const home = url + '/';
+  await Promise.all([open(phone,'/?privado=uno'),open(tv,'/')]);
+  assert.equal(tv.url(),home);
+  for (const page of [phone,tv]) {
+    assert.equal(await page.locator('.brand').evaluate(link=>link.href),home);
+    assert.equal(await page.locator('header nav').count(),0);
+    assert.equal(await page.locator('.tracks:not(.rows)').count(),1);
+  }
   assert.equal(await title(phone,'042'), await title(tv,'042'));
   await phone.locator('.search input').fill('#042');
   await code(phone,'042').locator('.favorite').click();
@@ -122,13 +128,12 @@ try {
   assert.equal(await tv.locator('article').count(),20);
   assert.equal(await tv.locator('.search input').inputValue(),'');
   assert.equal(await code(tv,'042').locator('.favorite').getAttribute('aria-pressed'),'false');
-  await code(phone,'042').locator('.copy').click();
-  assert.equal(await phone.evaluate(()=>window.clipboardValue),'#042 · Olas de diciembre · Lola Vega');
+  assert.equal(await phone.locator('.copy').count(),0);
   await phone.locator('.share').click();
-  assert.equal(await phone.evaluate(()=>window.clipboardValue),url+'/#/catalogo');
+  assert.equal(await phone.evaluate(()=>window.clipboardValue),home);
   await phone.evaluate(()=>window.blockClipboard=true);
   await phone.locator('.share').click();
-  assert.equal(await phone.locator('dialog input').inputValue(),url+'/#/catalogo');
+  assert.equal(await phone.locator('dialog input').inputValue(),home);
   await phone.locator('.dismiss').click();
   await phone.reload();
   await phone.locator('.fav-filter').click();
@@ -153,7 +158,14 @@ try {
   console.log('✓ Demo, dos dispositivos independientes, favoritos, filtros, copias, fallback y sugerencia');
 
   library = simulated;
-  await Promise.all([open(tv,'/?test=1#/tv'),open(phone,'/?test=1#/catalogo')]);
+  await Promise.all([open(tv,'/?test=1#/tv'),open(phone,'/#/catalogo')]);
+  assert.equal(tv.url(),home+'?test=1');
+  assert.equal(phone.url(),home);
+  await phone.evaluate(()=>location.hash = '/tv');
+  await phone.waitForURL(home);
+  for (const page of [phone,tv]) {
+    assert.equal(await code(page,'042').locator('.track').getAttribute('aria-label'),'Reproducir 042 Tema 42');
+  }
   const chip = (page, name) => page.getByRole('button',{name,exact:true});
   await chip(phone,'Anime').click();
   await phone.waitForFunction(()=>document.querySelectorAll('article').length===2);
@@ -169,6 +181,21 @@ try {
   await chip(tv,'Todos').click();
   await tv.waitForFunction(()=>document.querySelectorAll('article').length===43);
   console.log('✓ Anime y Juegos, combinación con género y limpieza de filtros en celular y TV');
+  await phone.getByRole('button',{name:'Ver lista'}).click();
+  await phone.locator('.tracks.rows').waitFor();
+  for (const [page,number,id] of [[tv,'001','Fake0000000'],[phone,'042','Fake0000041']]) {
+    const card = code(page,number);
+    await card.getByRole('button',{name:/Copiar enlace de YouTube/}).click();
+    await page.getByText('Enlace de YouTube copiado').waitFor();
+    assert.equal(await page.evaluate(()=>window.clipboardValue),'https://www.youtube.com/watch?v='+id);
+    assert.equal(await page.locator('dialog').isVisible(),false);
+  }
+  await phone.evaluate(()=>window.blockClipboard=true);
+  await code(phone,'001').locator('.copy').click();
+  assert.equal(await phone.locator('dialog input').inputValue(),'https://www.youtube.com/watch?v=Fake0000000');
+  await phone.locator('.dismiss').click();
+  await phone.evaluate(()=>window.blockClipboard=false);
+  console.log('✓ Enlace de YouTube en cuadrícula, lista y copia manual, incluso con inserción deshabilitada');
   await code(phone,'1000').scrollIntoViewIfNeeded();
   await noOverflow(phone);
   assert.ok(await code(phone,'1000').evaluate(article => {
@@ -176,7 +203,17 @@ try {
     return code.scrollWidth <= code.clientWidth && code.getBoundingClientRect().right <= article.querySelector('.cover').getBoundingClientRect().left;
   }));
   await phone.screenshot({path:'test-results/long-mobile.png'});
-  await code(phone,'042').locator('.track').click();
+  await phone.locator('.search input').fill('#001');
+  await checkVideoTab(phone,code(phone,'001').locator('.track strong'),'Fake0000000');
+  assert.equal(await phone.locator('.search input').inputValue(),'#001');
+  assert.equal(await phone.locator('dialog[open], om-player').count(),0);
+  await phone.locator('.surprise').click();
+  await phone.locator('dialog .detail-title').waitFor();
+  await checkVideoTab(phone,phone.getByRole('link',{name:'Abrir en YouTube',exact:true}),'Fake0000000');
+  assert.equal(await phone.locator('om-player').count(),0);
+  await phone.locator('.dismiss').click();
+  await phone.locator('.search input').fill('#042');
+  await phone.locator('.surprise').click();
   await phone.locator('dialog .original').waitFor();
   assert.match(await phone.locator('dialog').innerText(),/Título original 41/);
   await checkVideoTab(phone,phone.locator('dialog .original'),'Fake0000041');
@@ -189,14 +226,10 @@ try {
   await tv.locator('dialog .detail-title').waitFor();
   assert.equal(await tv.locator('iframe').count(),0);
   await tv.locator('.dismiss').click();
-  await code(tv,'001').locator('.track').click();
-  await tv.locator('.unavailable').waitFor();
-  assert.match(await tv.locator('.unavailable').innerText(), /inserción deshabilitada/);
-  assert.equal(await tv.locator('.unavailable a').count(),0);
-  const youtube = tv.getByRole('link',{name:'Abrir en YouTube'});
-  await checkVideoTab(tv,youtube,'Fake0000000');
-  await tv.getByText('Volver al catálogo').click();
+  await checkVideoTab(tv,code(tv,'001').locator('.track .play'),'Fake0000000');
+  assert.equal(await tv.locator('dialog[open], om-player').count(),0);
   assert.equal(frameRequests.length,0);
+  console.log('✓ Las canciones restringidas abren YouTube en otra pestaña desde la cuadrícula, la lista y la sugerencia sin cargar el reproductor');
 
   await tv.getByRole('button',{name:'Rock nacional',exact:true}).click();
   await tv.locator('.search input').fill('tema');
@@ -232,21 +265,29 @@ try {
     await alert.waitFor();
     assert.match(await alert.innerText(),new RegExp('Error ' + data + ' de YouTube'));
     assert.match(await alert.innerText(),reason);
-    if (data === 150) await checkVideoTab(tv,youtube,'Fake0000041');
+    if (data === 150) await checkVideoTab(tv,tv.getByRole('link',{name:'Abrir en YouTube',exact:true}),'Fake0000041');
     if ([150,101,153].includes(data)) {
-      assert.equal(await alert.locator('a').getAttribute('href'),url.replace('127.0.0.1','localhost')+'/#/tv');
+      assert.equal(await alert.locator('a').getAttribute('href'),home.replace('127.0.0.1','localhost'));
     } else assert.equal(await alert.locator('a').count(),0);
-    await tv.getByText('Volver al catálogo').click();
+    await tv.getByText('Volver a las canciones').click();
     await tv.waitForSelector('om-player',{state:'detached'});
   }
   await track.click();
   await tv.waitForSelector('iframe');
-  await tv.getByText('Volver al catálogo').click();
+  await tv.getByText('Volver a las canciones').click();
   await tv.waitForSelector('iframe',{state:'detached'});
   assert.equal(await tv.locator('iframe').count(),0);
   assert.equal(frameRequests.length,1);
   assert.equal(frameRequests[0],tv);
-  console.log('✓ YouTube abre el video correcto en una pestaña nueva desde la ficha, la inserción deshabilitada y el error 150');
+  await code(phone,'042').locator('.track').click();
+  await phone.waitForSelector('iframe');
+  assert.equal(await phone.evaluate(()=>window.starts[0].id),'Fake0000041');
+  await phone.getByText('Volver a las canciones').click();
+  await phone.waitForSelector('dialog',{state:'hidden'});
+  assert.equal(frameRequests.length,2);
+  assert.equal(frameRequests[1],phone);
+  console.log('✓ El karaoke abre en la raíz, limpia las rutas anteriores y permite reproducir en cuadrícula y lista');
+  console.log('✓ YouTube abre el video correcto en una pestaña nueva desde la ficha y el error 150');
   console.log('✓ Player simulado, error de inserción, bloqueo de inicio, ENDED sin avance, foco, scroll, tecla / y salida manual');
 
   failNext = true;
