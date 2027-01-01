@@ -1,0 +1,218 @@
+.cinema {
+  --band: clamp(70px, 8.6dvh, 112px);
+  --screen: min(100%, max(356px, (100dvh - 2 * var(--band)) * 16 / 9));
+  min-height: 100dvh;
+  padding-inline: clamp(12px, 3.5vw, 96px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #09091a;
+
+  .video {
+    width: var(--screen);
+    aspect-ratio: 16 / 9;
+    background: black;
+    box-shadow: 0 0 0 1px #fff3, 0 0 0 6px #07081c3d, 0 20px 65px #05051880;
+    iframe { width: 100%; height: 100%; display: block; border: 0; }
+  }
+  .unavailable {
+    padding: 8dvh 16px;
+    max-width: 46rem;
+    font-size: 1.15rem;
+    p { color: #e0daef; margin-top: 12px; }
+    .control { margin-top: 24px; white-space: normal; color: var(--violet); }
+  }
+}
+
+// El desenfoque se aplica a una capa pequeña antes de ampliarla para la TV.
+.ambience {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(155deg, #211343, #090b20 45%, #26112c);
+  img {
+    position: absolute;
+    z-index: -1;
+    top: 37.5%;
+    left: 37.5%;
+    width: 25%;
+    height: 25%;
+    filter: blur(clamp(10px, 1.6vmin, 36px)) saturate(200%);
+    transform: scale(4.6);
+    opacity: .38;
+  }
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 76%;
+    height: 98%;
+  }
+  &::before {
+    top: -13%;
+    left: -31%;
+    background: radial-gradient(ellipse, #9f65ff88, #5344fc3b 43%, transparent 70%);
+  }
+  &::after {
+    bottom: -10%;
+    right: -30%;
+    background: radial-gradient(ellipse, #ff627575, #df47903b 40%, transparent 70%);
+  }
+}
+.cinema::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 66%, #070818a6, transparent),
+    linear-gradient(#070818a6, transparent 24% 72%, #070818c2);
+}
+
+.player-heading, .player-caption {
+  min-height: var(--band);
+  width: var(--screen);
+  align-items: center;
+}
+.player-heading {
+  display: grid;
+  grid-template-columns: 1fr 42% 1fr;
+  .control {
+    justify-self: start;
+    background: #10112399;
+    border-color: #ffffff30;
+    transition: opacity .35s ease, background .2s, border-color .2s;
+    &:last-child { justify-self: end; }
+  }
+}
+.cinema.idle:not(:has(.control:focus-visible)) .player-heading .control {
+  opacity: 0;
+  pointer-events: none;
+}
+.playback-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .86rem;
+  color: #eee8ff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-shadow: 0 1px 5px #070818;
+  .playing & {
+    font-size: .88rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    font-weight: 750;
+  }
+}
+.equalizer {
+  display: inline-flex;
+  align-items: center;
+  height: 1.72rem;
+  gap: .16rem;
+  i {
+    width: .22rem;
+    height: 100%;
+    border-radius: 1rem;
+    background: #bd97ff;
+    transform: scaleY(.36);
+    &:nth-child(2) { transform: scaleY(.68); animation-delay: -.48s; }
+    &:nth-child(3) { transform: scaleY(1); animation-delay: -.25s; }
+    &:nth-child(4) { transform: scaleY(.52); background: #e18ffa; animation-delay: -.62s; }
+    &:nth-child(5) { transform: scaleY(.87); background: #ff8bb6; animation-delay: -.11s; }
+    &:nth-child(6) { transform: scaleY(.62); background: #ff788c; animation-delay: -.54s; }
+    &:nth-child(7) { background: #ff766f; animation-delay: -.34s; }
+  }
+}
+.player-caption {
+  display: flex;
+  justify-content: center;
+  gap: .8rem;
+  font: 650 clamp(1.22rem, 1.6vw, 2rem)/1.2 var(--display);
+  text-shadow: 0 2px 10px #05041488;
+  span { font: 800 .8em 'DM Sans', sans-serif; color: #d1b8ff; }
+  strong { font-weight: inherit; letter-spacing: -.015em; overflow-wrap: anywhere; }
+  &::before, &::after {
+    content: '';
+    flex: 0 1 clamp(100px, 16vw, 340px);
+    height: calc(var(--band) * .8);
+    margin-inline: 1vw;
+    background: url('./onda.svg') center / 100% 100% no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 18%);
+  }
+  &::after { transform: scaleX(-1); }
+}
+
+@media (max-width: 920px), (max-height: 590px) {
+  .player-heading {
+    .extended { display: none; }
+    .control { height: 38px; padding-inline: 12px; gap: 7px; }
+  }
+  .playback-status { font-size: .9rem; }
+}
+@media (max-height: 590px) {
+  .cinema { --band: 54px; }
+  .player-heading { width: min(100%, max(540px, var(--screen))); }
+  .player-caption { font-size: 1.1rem; }
+}
+@media (max-width: 700px) {
+  .player-caption {
+    gap: .55rem;
+    padding-inline: 6px;
+    &::before, &::after { display: none; }
+  }
+}
+@media (max-width: 520px) and (max-height: 500px) {
+  .player-heading {
+    grid-template-columns: 46px 1fr 46px;
+    .control { padding: 0; width: 40px; }
+    .control span { display: none; }
+  }
+}
+@media (max-width: 700px) and (min-height: 501px) and (orientation: portrait) {
+  .cinema { padding-inline: clamp(0px, (100vw - 356px) / 2, 12px); }
+  .player-heading {
+    display: flex;
+    justify-content: center;
+    .control {
+      position: absolute;
+      top: max(18px, env(safe-area-inset-top));
+      left: 14px;
+      &:last-child { left: auto; right: 14px; }
+    }
+  }
+  .player-caption { padding-top: 24px; flex-direction: column; }
+}
+@media (min-height: 620px) and (max-width: 700px) and (max-aspect-ratio: 3/4) {
+  .player-caption::after {
+    display: block;
+    position: absolute;
+    bottom: 7dvh;
+    width: min(78%, 320px);
+    height: 10dvh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambience { animation: light-in .65s ease-out; }
+  .ambience::before { animation: light-drift 13s ease-in-out infinite alternate paused; }
+  .ambience::after { animation: light-drift 17s ease-in-out infinite alternate-reverse paused; }
+  .playing .ambience::before, .playing .ambience::after { animation-play-state: running; }
+  .equalizer i { animation: meter .85s ease-in-out infinite; }
+  .player-caption, .playing .playback-status { animation: light-in .45s ease-out; }
+}
+@keyframes light-in { from { opacity: 0; } }
+@keyframes light-drift {
+  from { transform: translate(-6%, -12%); opacity: .66; }
+  to { transform: translate(7%, 16%); opacity: 1; }
+}
+@keyframes meter {
+  0%, 100% { transform: scaleY(.24); }
+  29% { transform: scaleY(.9); }
+  55% { transform: scaleY(.38); }
+  76% { transform: scaleY(.69); }
+}

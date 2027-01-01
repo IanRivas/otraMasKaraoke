@@ -151,6 +151,10 @@ Las canciones con el ícono de enlace externo tienen la inserción deshabilitada
 
 Las canciones con el ícono de reproducción abren el [reproductor oficial de YouTube](https://developers.google.com/youtube/iframe_api_reference) dentro de la app. Usá sus controles para iniciar o pasar a pantalla completa. Cuando termina el video, la app recupera la vista anterior sin adelantar a otro tema. Podés salir antes con **Volver a las canciones**.
 
+El fondo toma los colores de la miniatura. Si la imagen falla, conserva las luces violeta y coral. El ecualizador de **Sonando ahora** es decorativo. Se anima durante la reproducción y se detiene al pausar. Si activás la opción de reducir movimiento en tu dispositivo, el fondo y las barras quedan estáticos.
+
+Durante la reproducción, **Volver a las canciones** y **Abrir en YouTube** se ocultan tras cuatro segundos de inactividad. Para verlos de nuevo, mové el mouse o tocá el fondo fuera del video, usá el teclado o pausá la canción.
+
 ### Si un video no carga
 
 - **Error 101 o 150** — YouTube rechazó la reproducción integrada. Para probar en la PC, abrí [el karaoke en localhost](http://localhost:4200/). Si persiste, usá **Abrir en YouTube** o elegí otra versión del tema que permita inserción. El [dato de inserción del catálogo](https://developers.google.com/youtube/v3/docs/videos#status.embeddable) no garantiza la reproducción en todos los sitios.

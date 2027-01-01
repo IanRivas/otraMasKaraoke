@@ -18,7 +18,7 @@ interface PlayerAPI {
       onError(event: { data: number }): void;
     };
   }) => Player;
-  PlayerState: { ENDED: number; PLAYING: number };
+  PlayerState: { ENDED: number; PLAYING: number; PAUSED: number; BUFFERING: number; CUED: number };
 }
 declare global {
   interface Window {
@@ -28,6 +28,15 @@ declare global {
 }
 
 let pending: Promise<PlayerAPI> | undefined;
+
+const messages = {
+  loading: 'Cargando video…',
+  ready: 'Si no arranca, tocá Play en el video.',
+  blocked: 'Tocá Play en el video para empezar.',
+  playing: 'Sonando ahora',
+  paused: 'En pausa',
+  buffering: 'Cargando video…'
+};
 
 function playerError(code: number): string {
   switch (code) {
@@ -66,31 +75,8 @@ function loadAPI(): Promise<PlayerAPI> {
 @Component({
   selector: 'om-player',
   imports: [Icon],
-  template: `
-    <section class="cinema" aria-label="Reproducción">
-      <div class="player-heading">
-        <button class="control" (click)="exit.emit()" autofocus><om-icon name="back"/>Volver a las canciones</button>
-        <strong>#{{ track().code }} · {{ track().name }}</strong>
-      </div>
-      @if (failure(); as error) {
-        <div class="unavailable" role="alert">
-          <h2>{{ error.code ? 'Error ' + error.code + ' de YouTube' : 'Reproducción no disponible' }}</h2>
-          <p>{{ error.message }}</p>
-          @if (localHome && (error.code === 101 || error.code === 150 || error.code === 153)) {
-            <a class="control" [href]="localHome">Abrir en localhost y buscar #{{ track().code }}</a>
-          }
-        </div>
-      } @else {
-        <div class="video"><div #target></div></div>
-      }
-      <div class="player-footer">
-        <span role="status">{{ failure() ? '' : status() }}</span>
-        <a class="control" [href]="track().videoUrl" target="_blank" rel="noopener">
-          Abrir en YouTube <om-icon name="external"/>
-        </a>
-      </div>
-    </section>
-  `
+  templateUrl: './player.html',
+  host: { '(window:keydown)': 'showControls()' }
 })
 export class PlayerView implements OnInit, OnDestroy {
   readonly track = input.required<Track>();
@@ -98,11 +84,14 @@ export class PlayerView implements OnInit, OnDestroy {
   readonly failure = signal<{message: string; code?: number} | null>(null);
   readonly localHome = location.hostname === '127.0.0.1' || location.hostname === '[::1]'
     ? this.localAddress() : null;
-  readonly status = signal('Cargando video…');
+  readonly messages = messages;
+  readonly state = signal<keyof typeof messages>('loading');
+  readonly idle = signal(false);
   private readonly target = viewChild.required<ElementRef<HTMLElement>>('target');
   private player?: Player;
   private disposed = false;
-  private timer?: number;
+  private loadTimer?: number;
+  private idleTimer?: number;
 
   private localAddress() {
     const url = new URL(document.baseURI);
@@ -110,25 +99,44 @@ export class PlayerView implements OnInit, OnDestroy {
     return url.href;
   }
 
+  showControls() {
+    window.clearTimeout(this.idleTimer);
+    this.idle.set(false);
+    if (this.state() === 'playing' && !this.failure()) {
+      this.idleTimer = window.setTimeout(() => this.idle.set(true), 4000);
+    }
+  }
+
+  private setState(state: keyof typeof messages) {
+    if (this.disposed || this.failure()) return;
+    this.state.set(state);
+    this.showControls();
+  }
+
   async ngOnInit() {
     try {
       const api = await loadAPI();
       if (this.disposed) return;
-      this.timer = window.setTimeout(() => this.fail('El reproductor tardó demasiado en responder. Revisá la conexión y volvé a intentarlo.'), 20000);
+      this.loadTimer = window.setTimeout(() => this.fail('El reproductor tardó demasiado en responder. Revisá la conexión y volvé a intentarlo.'), 20000);
       this.player = new api.Player(this.target().nativeElement, {
         videoId: this.track().id, width: '100%', height: '100%',
         playerVars: { autoplay: 1, controls: 1, fs: 1, playsinline: 1, origin: location.origin },
         events: {
           onReady: () => {
-            window.clearTimeout(this.timer);
-            this.status.set('Si no arranca, tocá Play en el video.');
+            window.clearTimeout(this.loadTimer);
+            if (this.state() === 'loading') this.setState('ready');
           },
           onStateChange: ({ data }) => {
-            if (this.disposed) return;
-            if (data === api.PlayerState.ENDED) this.exit.emit();
-            else if (data === api.PlayerState.PLAYING) this.status.set('');
+            if (this.disposed || this.failure()) return;
+            switch (data) {
+              case api.PlayerState.ENDED: this.exit.emit(); break;
+              case api.PlayerState.PLAYING: this.setState('playing'); break;
+              case api.PlayerState.PAUSED: this.setState('paused'); break;
+              case api.PlayerState.BUFFERING: this.setState('buffering'); break;
+              case api.PlayerState.CUED: this.setState('ready'); break;
+            }
           },
-          onAutoplayBlocked: () => this.status.set('Tocá Play en el video para empezar.'),
+          onAutoplayBlocked: () => this.setState('blocked'),
           onError: ({ data }) => this.fail(playerError(data), data)
         }
       });
@@ -139,15 +147,17 @@ export class PlayerView implements OnInit, OnDestroy {
 
   private fail(message: string, code?: number) {
     if (this.disposed || this.failure()) return;
-    window.clearTimeout(this.timer);
+    window.clearTimeout(this.loadTimer);
     this.failure.set({message, code});
+    this.showControls();
     this.player?.destroy();
     this.player = undefined;
   }
 
   ngOnDestroy() {
     this.disposed = true;
-    window.clearTimeout(this.timer);
+    window.clearTimeout(this.loadTimer);
+    window.clearTimeout(this.idleTimer);
     this.player?.destroy();
   }
 }

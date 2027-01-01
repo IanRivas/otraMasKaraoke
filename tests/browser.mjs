@@ -21,6 +21,7 @@ const simulated = {
     language:'Español',
     duration:180,
     aliases:['otro alias'],
+    thumbnail:i === 41 ? '/portadas.jpg' : undefined,
     embeddable:i !== 0
   }))
 };
@@ -28,7 +29,7 @@ const iframeAPI = `
   window.starts = [];
   window.destroyed = 0;
   window.YT = {
-    PlayerState:{ ENDED:0, PLAYING:1 },
+    PlayerState:{ ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5 },
     Player:class {
       constructor(target, options) {
         window.starts.push({ id:options.videoId, params:options.playerVars });
@@ -72,6 +73,7 @@ try {
   let failNext = false;
   for (const page of [phone,tv]) {
     page.setDefaultTimeout(5000);
+    await page.clock.install();
     // La primera navegación de una pestaña nueva se intercepta en el contexto.
     await page.context().route('https://www.youtube.com/watch**', route =>
       route.fulfill({contentType:'text/html',body:'<title>Video de prueba</title>'}));
@@ -246,6 +248,39 @@ try {
   assert.deepEqual(starts,[{id:'Fake0000041',params:{autoplay:1,controls:1,fs:1,playsinline:1,origin:url}}]);
   await tv.evaluate(()=>window.playerEvents.onAutoplayBlocked());
   await tv.getByText('Tocá Play en el video para empezar.').waitFor();
+  const changeState = (page,data) => page.evaluate(data=>window.playerEvents.onStateChange({data}),data);
+  const waitForControls = (page,visible) => page.waitForFunction(visible=>{
+    const controls = document.querySelectorAll('.player-heading .control');
+    return controls.length === 2 && [...controls].every(el=>getComputedStyle(el).opacity === (visible ? '1' : '0'));
+  },visible);
+  await tv.clock.fastForward(4500);
+  await waitForControls(tv,true);
+  assert.equal(await tv.locator('.equalizer').count(),0);
+  await changeState(tv,1);
+  await tv.getByText('Sonando ahora').waitFor();
+  assert.equal(await tv.locator('.ambience img').getAttribute('src'),'/portadas.jpg');
+  assert.equal(await tv.locator('.equalizer i').first().evaluate(el=>getComputedStyle(el).animationName),'meter');
+  assert.equal(await tv.locator('.ambience').evaluate(el=>getComputedStyle(el,'::before').animationPlayState),'running');
+  await tv.clock.fastForward(4100);
+  await waitForControls(tv,false);
+  assert.deepEqual(await tv.locator('iframe').boundingBox(),rect);
+  await tv.mouse.move(10,10);
+  await waitForControls(tv,true);
+  await tv.clock.fastForward(4100);
+  await waitForControls(tv,false);
+  await tv.keyboard.press('ArrowRight');
+  await waitForControls(tv,true);
+  await changeState(tv,2);
+  await tv.getByText('En pausa').waitFor();
+  await tv.clock.fastForward(4500);
+  await waitForControls(tv,true);
+  assert.equal(await tv.locator('.equalizer').count(),0);
+  assert.equal(await tv.locator('.ambience').evaluate(el=>getComputedStyle(el,'::after').animationPlayState),'paused');
+  await changeState(tv,3);
+  await tv.getByText('Cargando video…').waitFor();
+  await changeState(tv,1);
+  await tv.getByText('Sonando ahora').waitFor();
+  console.log('✓ Luces, ecualizador, pausa y controles con mouse y teclado sin desplazar el video');
   await tv.evaluate(()=>window.playerEvents.onStateChange({data:0}));
   await tv.waitForSelector('dialog',{state:'hidden'});
   await tv.waitForTimeout(200);
@@ -260,9 +295,16 @@ try {
   for (const [data,reason] of [[150,/no permite/],[101,/no permite/],[153,/identificar el sitio/],[100,/privado/],[5,/navegador/]]) {
     await track.click();
     await tv.waitForSelector('iframe');
+    if (data === 150) {
+      await changeState(tv,1);
+      await tv.clock.fastForward(4100);
+      await waitForControls(tv,false);
+    }
     await tv.evaluate(code=>window.playerEvents.onError({data:code}),data);
     const alert = tv.locator('.unavailable');
     await alert.waitFor();
+    await waitForControls(tv,true);
+    assert.equal(await tv.locator('.equalizer').count(),0);
     assert.match(await alert.innerText(),new RegExp('Error ' + data + ' de YouTube'));
     assert.match(await alert.innerText(),reason);
     if (data === 150) await checkVideoTab(tv,tv.getByRole('link',{name:'Abrir en YouTube',exact:true}),'Fake0000041');
@@ -282,6 +324,17 @@ try {
   await code(phone,'042').locator('.track').click();
   await phone.waitForSelector('iframe');
   assert.equal(await phone.evaluate(()=>window.starts[0].id),'Fake0000041');
+  await phone.emulateMedia({reducedMotion:'reduce'});
+  await changeState(phone,1);
+  await phone.getByText('Sonando ahora').waitFor();
+  assert.equal(await phone.locator('.equalizer i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert.equal(await phone.locator('.ambience').evaluate(el=>getComputedStyle(el,'::before').animationName),'none');
+  await phone.clock.fastForward(4100);
+  await waitForControls(phone,false);
+  await phone.touchscreen.tap(12,120);
+  await waitForControls(phone,true);
+  await noOverflow(phone);
+  console.log('✓ Controles táctiles y preferencia de movimiento reducido');
   await phone.getByText('Volver a las canciones').click();
   await phone.waitForSelector('dialog',{state:'hidden'});
   assert.equal(frameRequests.length,2);

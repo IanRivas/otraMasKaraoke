@@ -1,0 +1,43 @@
+<section class="cinema" aria-label="Reproducción"
+  [class.playing]="state() === 'playing' && !failure()" [class.idle]="idle()"
+  (pointermove)="showControls()" (pointerdown)="showControls()" (focusin)="showControls()">
+  <div class="ambience" aria-hidden="true">
+    @if (track().thumbnail; as thumbnail) {
+      <img [src]="thumbnail" alt="" (error)="$any($event.target).hidden = true">
+    }
+  </div>
+
+  <div class="player-heading">
+    <button class="control" (click)="exit.emit()" aria-label="Volver a las canciones" autofocus>
+      <om-icon name="back"/><span>Volver<span class="extended"> a las canciones</span></span>
+    </button>
+    <div class="playback-status" role="status" aria-atomic="true">
+      @if (!failure()) {
+        @if (state() === 'playing') {
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        }
+        <span>{{ messages[state()] }}</span>
+      }
+    </div>
+    <a class="control" [href]="track().videoUrl" target="_blank" rel="noopener" aria-label="Abrir en YouTube">
+      <span><span class="extended">Abrir en </span>YouTube</span><om-icon name="external"/>
+    </a>
+  </div>
+
+  @if (failure(); as error) {
+    <div class="unavailable" role="alert">
+      <h2>{{ error.code ? 'Error ' + error.code + ' de YouTube' : 'Reproducción no disponible' }}</h2>
+      <p>{{ error.message }}</p>
+      @if (localHome && (error.code === 101 || error.code === 150 || error.code === 153)) {
+        <a class="control" [href]="localHome">Abrir en localhost y buscar #{{ track().code }}</a>
+      }
+    </div>
+  } @else {
+    <div class="video"><div #target></div></div>
+  }
+
+  <div class="player-caption">
+    <span>#{{ track().code }}</span>
+    <strong [title]="track().name">{{ track().name }}</strong>
+  </div>
+</section>
