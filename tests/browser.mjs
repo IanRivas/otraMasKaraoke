@@ -122,14 +122,18 @@ try {
     assert.equal(await page.locator('header nav').count(),0);
     assert.equal(await page.locator('.tracks:not(.rows)').count(),1);
   }
-  assert.equal(await title(phone,'042'), await title(tv,'042'));
-  await phone.locator('.search input').fill('#042');
-  await code(phone,'042').locator('.favorite').click();
+  for (const page of [phone,tv]) {
+    assert.equal(await title(page,'001'),'A contraluz');
+    assert.equal(await title(page,'013'),'Olas de diciembre');
+    assert.equal(await title(page,'020'),'Zamba del regreso');
+  }
+  await phone.locator('.search input').fill('#013');
+  await code(phone,'013').locator('.favorite').click();
   await phone.locator('.fav-filter').click();
   assert.equal(await phone.locator('article').count(),1);
   assert.equal(await tv.locator('article').count(),20);
   assert.equal(await tv.locator('.search input').inputValue(),'');
-  assert.equal(await code(tv,'042').locator('.favorite').getAttribute('aria-pressed'),'false');
+  assert.equal(await code(tv,'013').locator('.favorite').getAttribute('aria-pressed'),'false');
   assert.equal(await phone.locator('.copy').count(),0);
   await phone.locator('.share').click();
   assert.equal(await phone.evaluate(()=>window.clipboardValue),home);
@@ -140,7 +144,7 @@ try {
   await phone.reload();
   await phone.locator('.fav-filter').click();
   await phone.waitForFunction(()=>document.querySelectorAll('article').length===1);
-  assert.equal(await phone.locator('article').count(),1);
+  assert.equal(await phone.locator('article').getAttribute('data-code'),'013');
   await phone.getByText('Limpiar filtros').click();
   await phone.locator('select').selectOption('Inglés');
   await phone.waitForFunction(()=>document.querySelectorAll('article').length===3);
@@ -151,8 +155,8 @@ try {
   await phone.locator('dialog .detail-title').waitFor();
   assert.match(await phone.locator('dialog').innerText(),/Pop · Español/);
   await phone.locator('.dismiss').click();
-  await tv.locator('.search input').fill('42');
-  await code(tv,'042').locator('.track').click();
+  await tv.locator('.search input').fill('13');
+  await code(tv,'013').locator('.track').click();
   await tv.locator('dialog .detail-title').waitFor();
   assert.match(await tv.locator('dialog').innerText(),/no tiene video/);
   await tv.keyboard.press('Escape');

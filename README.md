@@ -28,7 +28,7 @@ Para las pruebas de reproducción usá `localhost`. En esta PC algunos videos de
 
 `npm.cmd start` usa la biblioteca local si existe. En una copia recién descargada de Git, abre el catálogo guardado en `public/catalogo.json`. No necesitás una clave para ver ese catálogo.
 
-Para probar la demo, detené la vista previa con Ctrl+C y ejecutá `npm.cmd run demo`. Usa 20 canciones ficticias de `data/demo.json` y [portadas originales](data/arte.md). Buscá `042` para encontrar **Olas de diciembre**. La demo se prepara en `.generated/` y conserva intacto el catálogo de producción.
+Para probar la demo, detené la vista previa con Ctrl+C y ejecutá `npm.cmd run demo`. Usa 20 canciones ficticias de `data/demo.json` y [portadas originales](data/arte.md). Buscá `013` para encontrar **Olas de diciembre**. La demo se prepara en `.generated/` y conserva intacto el catálogo de producción.
 
 ## 2. Usar tu playlist de YouTube
 
@@ -56,7 +56,11 @@ La primera vez que falte la URL, la terminal pide el enlace. Acepta una playlist
 
 El importador local consulta [playlistItems.list](https://developers.google.com/youtube/v3/docs/playlistItems/list) con páginas de 50 y [videos.list](https://developers.google.com/youtube/v3/docs/videos/list) en lotes de hasta 50. Envía la clave en una cabecera. Informa duplicados, IDs omitidos y videos que solo se pueden abrir en YouTube. Dos videos con el mismo título y distinto ID conservan códigos separados.
 
-**Conservá `data/library.json` en tu PC.** Sus campos `codes` y `songs` guardan la numeración histórica y la última importación válida. El importador valida el resultado completo y los reemplaza juntos. Una falla de red, una lista vacía o un archivo inválido interrumpen el proceso. Los códigos de videos retirados quedan reservados. Si cambiás de PC, trasladá el archivo y las etiquetas de forma privada. Perder esa asignación puede cambiar los números.
+**Conservá `data/library.json` en tu PC.** Guarda la última importación válida y el historial privado de importación en `codes`. El importador valida el resultado completo antes de reemplazarlo. Una falla de red, una lista vacía o un archivo inválido interrumpen el proceso. Si cambiás de PC, trasladá el archivo y las etiquetas de forma privada.
+
+**Los números del karaoke se asignan por orden alfabético.** Al preparar `public/catalogo.json`, la app aplica las etiquetas y ordena los títulos visibles en español, sin distinguir mayúsculas ni acentos. Los títulos iguales se ordenan por artista y después por ID de video. La numeración empieza en `#001` y sigue sin saltos. El editor local usa el mismo orden.
+
+Cambiar el orden de la playlist en YouTube mantiene los números. Agregar, quitar o renombrar temas puede cambiar la numeración al actualizar el catálogo. Después de publicar, recargá la página en cada dispositivo. Las búsquedas, los filtros y los favoritos conservan los números del catálogo completo.
 
 ## 3. Cargar artistas, idiomas, géneros, categorías y alias
 
@@ -139,7 +143,7 @@ Get-Content -Raw -Encoding UTF8 .\dist\otra-mas\browser\catalogo.json |
 
 ### Renovar o eliminar antes de 30 días
 
-Programá una revisión, por ejemplo cada 25 días desde la fecha de importación visible al pie. Antes de que se cumplan 30 días, renová los datos de YouTube con `npm.cmd run actualizar` y publicá la salida nueva. Compilar la misma copia no renueva los datos. Si no podés renovarlos, retirá el sitio o publicá una versión sin esos datos. Revisá y eliminá las copias vencidas de `data/library.json`, `public/catalogo.json`, `.generated`, `dist`, respaldos, historial de Git y despliegues anteriores que sigan accesibles, incluidos sus enlaces individuales en Netlify. Actualizar un archivo en Git conserva las versiones anteriores en su historial. Si preferís evitar guardar estos datos en el historial, usá la publicación manual sin subir el JSON al repositorio. Si eliminás el mapa de códigos se pierde la numeración. Consultá las [políticas de datos de YouTube, sección III.E.4](https://developers.google.com/youtube/terms/developer-policies).
+Programá una revisión, por ejemplo cada 25 días desde la fecha de importación visible al pie. Antes de que se cumplan 30 días, renová los datos de YouTube con `npm.cmd run actualizar` y publicá la salida nueva. Compilar la misma copia no renueva los datos. Si no podés renovarlos, retirá el sitio o publicá una versión sin esos datos. Revisá y eliminá las copias vencidas de `data/library.json`, `public/catalogo.json`, `.generated`, `dist`, respaldos, historial de Git y despliegues anteriores que sigan accesibles, incluidos sus enlaces individuales en Netlify. Actualizar un archivo en Git conserva las versiones anteriores en su historial. Si preferís evitar guardar estos datos en el historial, usá la publicación manual sin subir el JSON al repositorio. Consultá las [políticas de datos de YouTube, sección III.E.4](https://developers.google.com/youtube/terms/developer-policies).
 
 ## 5. Cantar y probar
 

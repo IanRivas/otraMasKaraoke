@@ -8,17 +8,22 @@ import { fileURLToPath } from 'node:url';
 import { getCatalog, validatePublicCatalog } from '../tools/library.mjs';
 
 const song = {
-  id: 'Test0000042', code: '042', title: 'Canción original', channel: 'Canal',
+  id: 'Test0000042', code: '001', title: 'Canción original', channel: 'Canal',
   name: 'Mi canción', artist: 'Artista', language: 'Español', genres: ['Pop'],
   category: 'Anime', aliases: ['Tema'], embeddable: true
 };
 const catalog = { demo: false, updatedAt: '2026-12-29T12:00:00.000Z', songs: [song] };
 
-test('la publicación rechaza demo, catálogo vacío, datos privados y códigos duplicados', () => {
+test('la publicación exige un catálogo real en orden alfabético con códigos consecutivos', () => {
   validatePublicCatalog(catalog);
+  const next = {...song, id:'Test0000043', name:'Otra canción', code:'002'};
+  validatePublicCatalog({...catalog, songs:[song,next]});
+  assert.throws(() => validatePublicCatalog({...catalog, songs:[song,{...next,name:'Antes'}]}), /orden alfabético/);
   for (const invalid of [
     null, { ...catalog, demo:true }, { ...catalog, songs:[] }, { ...catalog, codes:{} },
     { ...catalog, songs:[{...song, playlistId:'privado'}] },
+    { ...catalog, songs:[song, {...next, code:'003'}] },
+    { ...catalog, songs:[song, {...next, id:song.id}] },
     { ...catalog, songs:[song, {...song, id:'Test0000043'}] }
   ]) assert.throws(() => validatePublicCatalog(invalid), /catálogo real/);
 });

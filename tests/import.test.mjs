@@ -65,28 +65,56 @@ test('123 elementos, tres páginas y tres lotes sin duplicar IDs ni confundir ve
   const { catalog } = await getCatalog(config.dir);
   assert.equal(catalog.demo,false);
   assert.equal(catalog.songs.find(x=>x.id===id(7)).embeddable,false);
-  assert.equal(catalog.songs[0].channel,'Canal de prueba');
-  assert.deepEqual(catalog.songs[0].genres,[]);
-  assert.equal(catalog.songs[0].artist,'');
-  assert.equal(catalog.songs[0].duration,200);
+  const untagged = catalog.songs.find(x=>x.id===id(1));
+  assert.equal(untagged.channel,'Canal de prueba');
+  assert.deepEqual(untagged.genres,[]);
+  assert.equal(untagged.artist,'');
+  assert.equal(untagged.duration,200);
   for (const secret of [key,playlist,'"codes"',id(6)]) assert.ok(!JSON.stringify(catalog).includes(secret));
 });
 
-test('reordenar, quitar y volver a agregar conserva números y etiquetas, incluso por encima de 999', async t => {
+test('ordena por título visible, artista e ID y numera sin depender del orden de la playlist', async t => {
   const config = await setup(t);
   const run = videos => importPlaylist({...config, request:youtube(videos).request});
-  await run(ids);
+  const labels = {
+    ...tags,
+    [id(1)]: {name:'Ñandú'},
+    [id(2)]: {name:'noche'},
+    [id(3)]: {name:'Árbol',artist:'Zoe'},
+    [id(4)]: {name:'ARBOL',artist:'Ada'},
+    [id(5)]: {name:'Tema 10'},
+    [id(6)]: {name:'Tema 2'}
+  };
+  await writeFile(join(config.dir,'etiquetas.json'), JSON.stringify(labels));
+  const videos = [1,2,3,4,5,6,7,8,42].map(id);
+  await run(videos);
   const before = (await getCatalog(config.dir)).catalog.songs;
-  await run(ids.slice(1).reverse().concat(id(124)));
+  assert.deepEqual(before.map(s=>s.id),[4,3,42,7,8,2,1,6,5].map(id));
+  assert.deepEqual(before.map(s=>s.code),['001','002','003','004','005','006','007','008','009']);
+  await run(videos.toReversed());
+  assert.deepEqual((await getCatalog(config.dir)).catalog.songs,before);
+  await run(videos.filter(video=>video!==id(4)));
   const { catalog, meta } = await getCatalog(config.dir);
-  for (const song of catalog.songs.slice(0,-1)) assert.deepEqual(song, before.find(old=>old.id===song.id));
-  assert.equal(catalog.songs.at(-1).code,'124');
-  assert.deepEqual(meta,tags);
-  assert.equal(catalog.songs.find(x=>x.id===id(42)).name,'La vuelta');
-  assert.equal(catalog.songs.find(x=>x.id===id(42)).category,'Anime');
-  await run([id(1), ...Array.from({length:876},(_,i)=>id(125+i))]);
+  assert.deepEqual(meta,labels);
+  assert.deepEqual(catalog.songs[1],{...before[2],code:'002'});
+  assert.equal(catalog.songs[1].category,'Anime');
+  await run(videos);
+  assert.deepEqual((await getCatalog(config.dir)).catalog.songs,before);
+  labels[id(1)].name = 'Amanecer';
+  await writeFile(join(config.dir,'etiquetas.json'),JSON.stringify(labels));
+  const edited = (await getCatalog(config.dir)).catalog.songs;
+  assert.equal(edited[0].id,id(1));
+  assert.equal(edited[0].code,'001');
+  assert.equal(edited[1].code,'002');
+});
+
+test('la numeración alfabética supera las tres cifras', async t => {
+  const config = await setup(t);
+  const videos = Array.from({length:1000},(_,i)=>id(i+1));
+  await importPlaylist({...config,request:youtube(videos).request});
   const result = await getCatalog(config.dir);
   assert.equal(result.catalog.songs[0].code,'001');
+  assert.equal(result.catalog.songs.at(-2).code,'999');
   assert.equal(result.catalog.songs.at(-1).code,'1000');
   assert.deepEqual(result.meta,tags);
 });

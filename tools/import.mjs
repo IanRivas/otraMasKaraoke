@@ -119,7 +119,7 @@ export async function importPlaylist({ key, playlist, dir = 'data', request = fe
   }
   check(songs.length, 'No hay videos disponibles. Usá una lista pública o no listada. IDs omitidos: ' + unavailable.join(', '));
 
-  // Guardar asignaciones y canciones en un único reemplazo atómico.
+  // Conservar el historial privado de importación. getCatalog asigna los números públicos.
   const codes = { ...current?.codes };
   let last = Object.values(codes).reduce((a, b) => Math.max(a, b), 0);
   for (const { id } of songs) {

@@ -8,6 +8,14 @@ const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const label = x => typeof x === 'string' && !!x.trim();
 const tags = x => Array.isArray(x) && x.every(label);
 
+const alphabet = new Intl.Collator('es-AR', { sensitivity: 'base', numeric: true });
+const songCode = index => String(index + 1).padStart(3, '0');
+
+function compareSongs(a, b) {
+  return alphabet.compare(a.name, b.name) || alphabet.compare(a.artist, b.artist)
+    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
 export class CatalogError extends Error {}
 
 export function check(ok, message = 'La respuesta de YouTube está incompleta o tiene datos inválidos.') {
@@ -68,15 +76,15 @@ export function validatePublicCatalog(catalog) {
     && Object.keys(catalog).every(k => ['demo', 'updatedAt', 'songs'].includes(k)), msg);
   const fields = new Set(['id', 'title', 'channel', 'thumbnail', 'duration', 'embeddable',
     'code', 'name', 'artist', 'language', 'category', 'genres', 'aliases']);
-  const ids = new Set(), codes = new Set();
-  for (const s of catalog.songs) {
+  const ids = new Set();
+  for (const [index, s] of catalog.songs.entries()) {
     check(validVideo(s) && Object.keys(s).every(k => fields.has(k))
-      && typeof s.code === 'string' && /^\d{3,}$/.test(s.code) && Number(s.code) > 0
-      && !ids.has(s.id) && !codes.has(Number(s.code))
+      && s.code === songCode(index) && !ids.has(s.id)
       && label(s.name) && typeof s.artist === 'string' && typeof s.language === 'string'
       && tags(s.genres) && tags(s.aliases) && (s.category === undefined || categories.includes(s.category)), msg);
+    check(index === 0 || compareSongs(catalog.songs[index - 1], s) < 0,
+      'El catálogo está fuera de orden alfabético. Volvé a preparar public/catalogo.json.');
     ids.add(s.id);
-    codes.add(Number(s.code));
   }
 }
 
@@ -114,9 +122,7 @@ export async function getCatalog(dir = 'data', forceDemo = false) {
     const { id, title, channel, thumbnail, duration, embeddable } = raw;
     const t = meta[id] ?? {};
     const clean = items => [...new Set((items ?? []).map(value => value.trim()))];
-    const fields = library ? {
-      title, channel, thumbnail, embeddable, code: String(library.codes[id]).padStart(3, '0')
-    } : { art: raw.art, code: raw.code };
+    const fields = library ? { title, channel, thumbnail, embeddable } : { art: raw.art };
     return {
       id, duration, ...fields,
       name: t.name?.trim() || raw.name || title,
@@ -127,5 +133,8 @@ export async function getCatalog(dir = 'data', forceDemo = false) {
       aliases: clean(t.aliases ?? raw.aliases)
     };
   });
+  // El número corresponde a la posición del título visible en el catálogo completo.
+  songs.sort(compareSongs);
+  songs.forEach((song, index) => { song.code = songCode(index); });
   return { catalog: { demo: !library, updatedAt: source.updatedAt, songs }, meta };
 }
