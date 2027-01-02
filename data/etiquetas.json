@@ -965,5 +965,84 @@
     "language": "Inglés",
     "genres": ["Rock internacional"],
     "aliases": ["Bob Esponja", "SpongeBob", "Band Geeks", "Hard rock"]
+  },
+  "AdRra4a6voY": {
+    "name": "Amor gitano",
+    "artist": "Beyoncé y Alejandro Fernández",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["Dúo", "Pop latino", "Flamenco pop", "Zorro, la espada y la rosa"]
+  },
+  "xzANkdcvjoc": {
+    "name": "Ella y yo",
+    "artist": "Aventura feat. Don Omar",
+    "language": "Español",
+    "genres": ["Reggaetón", "Bachata"],
+    "aliases": ["Romeo Santos", "Dúo"]
+  },
+  "_PHw1YAYINM": {
+    "name": "Bella y sensual",
+    "artist": "Romeo Santos, Daddy Yankee y Nicky Jam",
+    "language": "Español",
+    "genres": ["Reggaetón"]
+  },
+  "PYpU2TxIzAM": {
+    "name": "Baby One More Time",
+    "artist": "Britney Spears",
+    "language": "Inglés",
+    "genres": ["Pop"],
+    "aliases": ["Dance pop"]
+  },
+  "AOp9-5lHL8o": {
+    "name": "Run Away with Me",
+    "artist": "Carly Rae Jepsen",
+    "language": "Inglés",
+    "genres": ["Pop", "Electrónica"],
+    "aliases": ["Synthpop"]
+  },
+  "nUemePLpY9M": {
+    "name": "Mejor que ayer",
+    "artist": "Diego Torres",
+    "language": "Español",
+    "genres": ["Pop"],
+    "aliases": ["Pop latino"]
+  },
+  "vXM4DL-aZSQ": {
+    "name": "Mi corazón encantado",
+    "artist": "Aarón Montalvo",
+    "language": "Español",
+    "genres": ["Pop", "Rock internacional"],
+    "category": "Anime",
+    "aliases": ["Dragon Ball GT", "DBGT", "Dan Dan Kokoro Hikareteku", "Openings", "Apertura", "OP 1", "Pop rock"]
+  },
+  "OFHFIERdWYg": {
+    "name": "Sal de ahí, magnífico poder",
+    "artist": "Marisa de Lille",
+    "language": "Español",
+    "genres": ["Pop"],
+    "category": "Anime",
+    "aliases": ["Dragon Ball Z", "DBZ", "Detekoi Tobikiri Zenkai Power", "Endings", "Cierre", "ED 1"]
+  },
+  "A1m3pcokw4g": {
+    "name": "Romance te puedo dar",
+    "artist": "Marisa de Lille",
+    "language": "Español",
+    "genres": ["Pop"],
+    "category": "Anime",
+    "aliases": ["Dragon Ball", "Romantic Ageru Yo", "Endings", "Cierre", "ED 1"]
+  },
+  "TFVbSt-HT4g": {
+    "name": "Mi buen amor",
+    "artist": "Mon Laferte feat. Enrique Bunbury",
+    "language": "Español",
+    "genres": ["Baladas", "Rock latino"],
+    "aliases": ["Dúo"]
+  },
+  "7xh81Eu6pB0": {
+    "name": "Sick Love",
+    "artist": "Red Hot Chili Peppers",
+    "language": "Inglés",
+    "genres": ["Rock internacional", "Funk"],
+    "aliases": ["RHCP"]
   }
 }
