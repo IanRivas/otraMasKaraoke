@@ -17,10 +17,10 @@ const simulated = {
     artist:'Artista de ejemplo',
     channel:'Canal de la prueba',
     genres:i === 1 ? [] : ['Rock nacional','Indie'],
-    category:i === 1 || i === 2 ? 'Anime' : i === 3 ? 'Juegos' : undefined,
+    category:i === 1 || i === 2 ? 'Anime' : i === 3 ? 'Juegos' : i === 4 ? 'Disney' : undefined,
     language:'Español',
     duration:180,
-    aliases:['otro alias'],
+    aliases:i === 4 ? ['Pixar'] : ['otro alias'],
     thumbnail:i === 41 ? '/portadas.jpg' : undefined,
     embeddable:i !== 0
   }))
@@ -181,12 +181,20 @@ try {
   assert.match(await phone.locator('article .genre').innerText(),/Anime · Rock nacional · Indie/);
   await phone.getByText('Limpiar filtros').click();
   await phone.waitForFunction(()=>document.querySelectorAll('article').length===43);
+  await chip(phone,'Disney').click();
+  await phone.waitForFunction(()=>document.querySelectorAll('article').length===1);
+  assert.equal(await phone.locator('article').getAttribute('data-code'),'005');
+  await phone.locator('.search input').fill('pixar');
+  await chip(phone,'Indie').click();
+  assert.match(await phone.locator('article .genre').innerText(),/Disney · Rock nacional · Indie/);
+  await phone.getByText('Limpiar filtros').click();
+  await phone.waitForFunction(()=>document.querySelectorAll('article').length===43);
   await chip(tv,'Juegos').click();
   await tv.waitForFunction(()=>document.querySelectorAll('article').length===1);
   assert.equal(await tv.locator('article').getAttribute('data-code'),'004');
   await chip(tv,'Todos').click();
   await tv.waitForFunction(()=>document.querySelectorAll('article').length===43);
-  console.log('✓ Anime y Juegos, combinación con género y limpieza de filtros en celular y TV');
+  console.log('✓ Anime, Juegos y Disney, combinación con género, búsqueda y limpieza de filtros en celular y TV');
   await phone.getByRole('button',{name:'Ver lista'}).click();
   await phone.locator('.tracks.rows').waitFor();
   for (const [page,number,id] of [[tv,'001','Fake0000000'],[phone,'042','Fake0000041']]) {
@@ -361,6 +369,8 @@ try {
   await writeFile(join(temp.path,'etiquetas.json'),JSON.stringify({'demo-2':{artist:'Lola Vega',aliases:['lv']}}));
   localEditor = await editor(0,temp.path,true);
   await tv.goto('http://127.0.0.1:'+localEditor.address().port);
+  assert.equal(await tv.locator('#category option[value="Disney"]').count(),1);
+  assert.equal(await tv.locator('#categoryFilter option[value="Disney"]').count(),1);
   await tv.locator('#query').fill('Lola');
   await tv.locator('#all').click();
   await tv.locator('#category').selectOption('Juegos');

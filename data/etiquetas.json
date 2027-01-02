@@ -1044,5 +1044,69 @@
     "language": "Inglés",
     "genres": ["Rock internacional", "Funk"],
     "aliases": ["RHCP"]
+  },
+  "iB07RhSGVRg": {
+    "name": "Hakuna Matata",
+    "artist": "El rey león",
+    "language": "Español",
+    "genres": ["Musical"],
+    "category": "Disney",
+    "aliases": ["The Lion King", "Timón y Pumba", "Simba"]
+  },
+  "06nL12tBZ1E": {
+    "name": "Libre soy",
+    "artist": "Frozen",
+    "language": "Español",
+    "genres": ["Pop", "Baladas"],
+    "category": "Disney",
+    "aliases": ["Una aventura congelada", "Let It Go", "Elsa"]
+  },
+  "uhd1jVCssj8": {
+    "name": "Hijo de hombre",
+    "artist": "Tarzán · Phil Collins",
+    "language": "Español",
+    "genres": ["Pop", "Rock internacional"],
+    "category": "Disney",
+    "aliases": ["Son of Man"]
+  },
+  "MRVP_3w6ppg": {
+    "name": "Hombres de acción",
+    "artist": "Mulán",
+    "language": "Español",
+    "genres": ["Musical"],
+    "category": "Disney",
+    "aliases": ["I'll Make a Man Out of You", "Todo un hombre haré de ti"]
+  },
+  "nmRZ5Yubmf4": {
+    "name": "Un mundo ideal",
+    "artist": "Aladdín",
+    "language": "Español",
+    "genres": ["Baladas", "Pop"],
+    "category": "Disney",
+    "aliases": ["Aladín", "A Whole New World", "Jazmín", "Jasmine", "Dúo"]
+  },
+  "Evk9xgINpG0": {
+    "name": "Bajo el mar",
+    "artist": "La sirenita",
+    "language": "Español",
+    "genres": ["Musical", "Calipso"],
+    "category": "Disney",
+    "aliases": ["The Little Mermaid", "Under the Sea", "Sebastián", "Ariel", "Calypso"]
+  },
+  "LFuUcfxGIUs": {
+    "name": "Recuérdame",
+    "artist": "Coco",
+    "language": "Español",
+    "genres": ["Baladas"],
+    "category": "Disney",
+    "aliases": ["Pixar", "Remember Me", "Miguel", "Mamá Coco"]
+  },
+  "bp4aJ_tdQ0A": {
+    "name": "Yo soy tu amigo fiel",
+    "artist": "Toy Story",
+    "language": "Español",
+    "genres": ["Jazz", "Country"],
+    "category": "Disney",
+    "aliases": ["Pixar", "You've Got a Friend in Me", "Hay un amigo en mí", "Woody", "Buzz Lightyear"]
   }
 }

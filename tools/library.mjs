@@ -89,7 +89,7 @@ export function validatePublicCatalog(catalog) {
 }
 
 export function validateTags(all) {
-  const msg = 'Revisá data/etiquetas.json. Cada ID admite name, artist, language, category (Anime o Juegos) y listas genres y aliases.';
+  const msg = `Revisá data/etiquetas.json. Cada ID admite name, artist, language, category (${categories.join(', ')}) y listas genres y aliases.`;
   check(record(all), msg);
   for (const [id, fields] of Object.entries(all)) {
     check((videoId.test(id) || /^demo-\d+$/.test(id)) && record(fields), msg);

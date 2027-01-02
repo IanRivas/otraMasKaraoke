@@ -27,6 +27,7 @@ export class LibraryView implements OnDestroy {
   });
   readonly tracks = computed(() => (this.catalog()?.songs ?? []).map(indexSong));
   readonly categories = computed(() => categories.filter(c => this.tracks().some(song => song.category === c)));
+  readonly categoryIcons = { Anime: 'sparkles', Juegos: 'gamepad', Disney: 'castle' } as const;
   readonly category = signal<Category | ''>('');
   readonly inCategory = computed(() => {
     const category = this.category();

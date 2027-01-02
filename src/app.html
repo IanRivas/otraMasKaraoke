@@ -34,7 +34,7 @@
         <button [attr.aria-pressed]="!category() && !genre()" (click)="setCategory('')"><om-icon name="sound"/>Todos</button>
         @for (c of categories(); track c) {
           <button class="category" [attr.aria-pressed]="category() === c" (click)="setCategory(c)">
-            <om-icon [name]="c === 'Anime' ? 'sparkles' : 'gamepad'"/>{{ c }}
+            <om-icon [name]="categoryIcons[c]"/>{{ c }}
           </button>
         }
         @for (g of genres(); track g) {

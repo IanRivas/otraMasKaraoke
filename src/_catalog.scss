@@ -426,6 +426,19 @@ footer {
   .active { margin:0 0 5px; font-size:.8rem; }
   footer { padding:24px 0; font-size:.79rem; gap:4px; }
 }
+@media (max-width:450px) {
+  .chips {
+    gap: 6px;
+    button:first-child, button.category {
+      padding-inline: clamp(6px, 10vw - 30px, 15px);
+      gap: 5px;
+    }
+    om-icon { width: 16px; height: 16px; }
+  }
+}
+@media (max-width:350px) {
+  .chips button:first-child om-icon { display: none; }
+}
 @media (max-width:370px) {
   .tracks:not(.rows) .play { width:28px; height:28px; top:31px; }
   .rows {

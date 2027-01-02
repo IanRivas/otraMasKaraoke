@@ -64,7 +64,7 @@ Cambiar el orden de la playlist en YouTube mantiene los números. Agregar, quita
 
 ## 3. Cargar artistas, idiomas, géneros, categorías y alias
 
-**Anime** y **Juegos** son categorías independientes del género musical. Tocá una para ver los géneros disponibles en esa selección. Podés combinarla con un género, idioma, favoritos o una búsqueda como `Persona 5` o `opening`. **Todos** quita la categoría y el género. **Limpiar filtros** restablece todo.
+**Anime**, **Juegos** y **Disney** son categorías independientes del género musical. Tocá una para ver los géneros disponibles en esa selección. Podés combinarla con un género, idioma, favoritos o una búsqueda como `Persona 5`, `opening` o `Pixar`. En **Disney** también podés buscar por película, por ejemplo `Frozen` o `El rey león`. **Todos** quita la categoría y el género. **Limpiar filtros** restablece todo.
 
 Para clasificar varias canciones juntas, ejecutá lo siguiente.
 
@@ -74,7 +74,7 @@ npm.cmd run etiquetas
 
 Abrí [el editor local](http://127.0.0.1:4310). Filtrá por texto o género, tildá canciones o elegí **Seleccionar visibles**. La selección se mantiene al filtrar. Revisá el total, escribí uno o varios géneros separados por comas y elegí agregar, reemplazar o quitar. Hacé clic en **Aplicar**. Al terminar, usá **Descargar etiquetas.json** y reemplazá **`C:\Develop\Karaoke\data\etiquetas.json`** por la descarga. Detené el editor con Ctrl+C. Volvé a iniciar la vista previa o compilá. El editor se ejecuta únicamente en la PC y los cambios se guardan al reemplazar el archivo.
 
-Para clasificar nuevos temas en el editor, seleccioná las canciones y elegí **Anime**, **Juegos** o **Quitar categoría**. Pulsá **Aplicar categoría**. Esto conserva los géneros y demás etiquetas. Descargá y guardá el archivo como se indica arriba. Los videos nuevos requieren clasificación manual.
+Para clasificar nuevos temas en el editor, seleccioná las canciones y elegí **Anime**, **Juegos**, **Disney** o **Quitar categoría**. Pulsá **Aplicar categoría**. Esto conserva los géneros y demás etiquetas. Descargá y guardá el archivo como se indica arriba. Los videos nuevos requieren clasificación manual.
 
 También podés editar ese JSON en UTF-8. Usá el `videoId` que muestra el editor o la propiedad `id` en `data/library.json`. Este ejemplo tiene un ID ilustrativo.
 

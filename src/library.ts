@@ -22,7 +22,7 @@ export interface Catalog {
 }
 
 export const genres = ['Rock nacional', 'Pop', 'Cumbia', 'Cuarteto', 'Reggaetón', 'Baladas', 'Folklore', 'Rock internacional'];
-export const categories = ['Anime', 'Juegos'] as const;
+export const categories = ['Anime', 'Juegos', 'Disney'] as const;
 export type Category = typeof categories[number];
 export const unknown = 'Sin clasificar';
 
